@@ -35,7 +35,7 @@ def collect():
             r.raise_for_status()
             for line in r.text.splitlines():
                 line=line.strip()
-                m=re.search(r"(?<![\\w.])((?:\\d{1,3}\\.){3}\\d{1,3}):(\\d{1,5})(?!\\d)", line)
+                m=re.search(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})(?!\d)", line)
                 if not m: continue
                 host,port=m.group(1),int(m.group(2))
                 if port < 1 or port > 65535: continue
