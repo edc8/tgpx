@@ -1,5 +1,7 @@
 name: SOCKS5 Telegram Pool
 on:
+  push:
+    branches: [feature/socks5-telegram-pool]
   workflow_dispatch:
   schedule:
     - cron: "*/30 * * * *"
