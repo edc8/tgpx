@@ -75,7 +75,7 @@ def test_one(proxy, probe_label="github-runner"):
         tls=ctx.wrap_socket(s,server_hostname=TARGET_HOST)
         tls.settimeout(TIMEOUT)
         latency=(time.perf_counter()-start)*1000
-        tls.sendall(b"HEAD / HTTP/1.1\\r\\nHost: api.telegram.org\\r\\nUser-Agent: tgpx-monitor/1.0\\r\\nConnection: close\\r\\n\\r\\n")
+        tls.sendall(b"HEAD / HTTP/1.1\r\nHost: api.telegram.org\r\nUser-Agent: tgpx-monitor/1.0\r\nConnection: close\r\n\r\n")
         response=tls.recv(4096)
         if not response.startswith(b"HTTP/"):
             raise OSError("Telegram TLS connected but no valid HTTP response")
@@ -86,8 +86,8 @@ def test_one(proxy, probe_label="github-runner"):
             t0=time.perf_counter()
             ctx=ssl.create_default_context()
             tls=ctx.wrap_socket(speed_sock,server_hostname=SPEED_URL_HOST)
-            req=(f"GET {SPEED_PATH} HTTP/1.1\\r\\nHost: {SPEED_URL_HOST}\\r\\n"
-                 "User-Agent: tgpx-monitor/1.0\\r\\nConnection: close\\r\\n\\r\\n").encode()
+            req=(f"GET {SPEED_PATH} HTTP/1.1\r\nHost: {SPEED_URL_HOST}\r\n"
+                 "User-Agent: tgpx-monitor/1.0\r\nConnection: close\r\n\r\n").encode()
             tls.sendall(req)
             data=b""
             while len(data)<600000:
@@ -95,7 +95,7 @@ def test_one(proxy, probe_label="github-runner"):
                 if not chunk: break
                 data+=chunk
             elapsed=max(time.perf_counter()-t0,0.001)
-            body=data.split(b"\\r\\n\\r\\n",1)[-1] if b"\\r\\n\\r\\n" in data else b""
+            body=data.split(b"\r\n\r\n",1)[-1] if b"\r\n\r\n" in data else b""
             mbps=round((len(body)*8/1_000_000)/elapsed,2) if body else None
             tls.close()
         except Exception as speed_error:
