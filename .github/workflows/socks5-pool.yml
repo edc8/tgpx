@@ -39,7 +39,6 @@ jobs:
     needs: probe
     runs-on: ubuntu-latest
     steps:
-      # Always publish and commit refreshed data to the default branch.
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -58,11 +57,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data.json docs/index.html
+          git add index.html data.json
           git diff --cached --quiet || git commit -m "Update SOCKS5 Telegram pool"
           git push origin main
+      - name: Prepare Pages site
+        run: |
+          mkdir -p _site
+          cp index.html data.json _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
