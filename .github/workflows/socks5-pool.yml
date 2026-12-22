@@ -1,7 +1,7 @@
 name: SOCKS5 Telegram Pool
 on:
   push:
-    branches: [feature/socks5-telegram-pool]
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "*/30 * * * *"
@@ -39,11 +39,10 @@ jobs:
     needs: probe
     runs-on: ubuntu-latest
     steps:
-      # Re-resolve the branch head at publish time. A workflow re-run may
-      # otherwise check out the original event SHA and push a non-fast-forward commit.
+      # Always publish and commit refreshed data to the default branch.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -61,7 +60,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data.json docs/index.html
           git diff --cached --quiet || git commit -m "Update SOCKS5 Telegram pool"
-          git push
+          git push origin main
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
