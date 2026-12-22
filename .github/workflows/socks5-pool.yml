@@ -1,0 +1,48 @@
+name: SOCKS5 Telegram Pool
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: socks5-pool
+  cancel-in-progress: true
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Collect and test SOCKS5 nodes
+        env:
+          TELECOM_PROBE_URL: ${{ secrets.TELECOM_PROBE_URL }}
+          UNICOM_PROBE_URL: ${{ secrets.UNICOM_PROBE_URL }}
+          MOBILE_PROBE_URL: ${{ secrets.MOBILE_PROBE_URL }}
+        run: python scripts/pool.py --output docs
+      - name: Commit refreshed results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/index.html
+          git diff --cached --quiet || git commit -m "Update SOCKS5 Telegram pool"
+          git push
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: scan
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
