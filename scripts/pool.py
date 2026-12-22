@@ -9,36 +9,49 @@ import argparse, concurrent.futures, html, json, os, re, socket, ssl, statistics
 from urllib.parse import quote
 import requests
 
+# Source order is intentional: independently verified / recently checked lists first.
 SOURCES = [
-    "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
-    "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
+    ("vmheaven-verified", "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/main/verified/socks5.txt"),
+    ("monosans", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt"),
+    ("r00tee", "https://raw.githubusercontent.com/r00tee/Proxy-List/main/Socks5.txt"),
+    ("vmheaven", "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/main/socks5.txt"),
+    ("thespeedx", "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt"),
 ]
 TARGET_HOST = "api.telegram.org"
 TARGET_PORT = 443
 SPEED_URL_HOST = "speed.cloudflare.com"
 SPEED_PATH = "/__down?bytes=524288"
 TIMEOUT = 5
-MAX_CANDIDATES = 500
+MAX_CANDIDATES = 1500
 
 def collect():
-    found=set()
-    for url in SOURCES:
+    # Keep first-seen source order; never sort by IP (that discards source ranking).
+    found={}
+    source_stats={}
+    for source_name,url in SOURCES:
+        count=0
         try:
-            r=requests.get(url, timeout=12, headers={"User-Agent":"tgpx-socks5-monitor/1.0"})
+            r=requests.get(url, timeout=18, headers={"User-Agent":"tgpx-socks5-monitor/1.0"})
             r.raise_for_status()
             for line in r.text.splitlines():
                 line=line.strip()
-                m=re.search(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})(?!\d)", line)
+                m=re.search(r"(?<![\\w.])((?:\\d{1,3}\\.){3}\\d{1,3}):(\\d{1,5})(?!\\d)", line)
                 if not m: continue
                 host,port=m.group(1),int(m.group(2))
                 if port < 1 or port > 65535: continue
                 try:
                     if any(int(x)>255 for x in host.split(".")): continue
                 except ValueError: continue
-                found.add(f"{host}:{port}")
+                proxy=f"{host}:{port}"
+                found.setdefault(proxy,[])
+                if source_name not in found[proxy]: found[proxy].append(source_name)
+                count+=1
         except Exception as e:
-            print(f"[source error] {url}: {e}")
-    return sorted(found)[:MAX_CANDIDATES]
+            print(f"[source error] {source_name} {url}: {e}")
+        source_stats[source_name]=count
+        print(f"[source] {source_name}: {count} entries")
+    candidates=list(found.items())[:MAX_CANDIDATES]
+    return candidates,source_stats
 
 def recv_exact(sock,n):
     out=b""
@@ -122,11 +135,11 @@ def main():
     ap.add_argument("--output",default="docs")
     ap.add_argument("--probe-label",default="github-runner")
     args=ap.parse_args()
-    candidates=collect()
-    print(f"Collected {len(candidates)} unique SOCKS5 candidates")
+    candidates,source_stats=collect()
+    print(f"Collected {len(candidates)} unique SOCKS5 candidates from {len(SOURCES)} sources")
     runner=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=40) as pool:
-        for result in pool.map(lambda proxy: test_one(proxy,args.probe_label),candidates):
+        for result in pool.map(lambda item: test_one(item[0],args.probe_label) | {"sources":item[1]},candidates):
             if result.get("ok"): runner.append(result)
     rows={}
     for r in runner:
@@ -140,11 +153,13 @@ def main():
         probes=sorted(set(x["source"] for x in tests))
         final.append({"proxy":proxy,"ok":True,"latency_ms":round(statistics.median(lat),1) if lat else None,
           "speed_mbps":round(statistics.median(spd),2) if spd else None,"probes":probes,
-          "tests":len(tests),"telegram_reachable":True})
+          "tests":len(tests),"telegram_reachable":True,"sources":sorted(set(s for x in tests for s in x.get("sources",[])))})
     final.sort(key=lambda x: ((x["latency_ms"] if x["latency_ms"] is not None else 999999),
                               -(x["speed_mbps"] or 0)))
     os.makedirs(args.output,exist_ok=True)
     data={"updated_at":int(time.time()),"candidate_count":len(candidates),
+          "source_count":len(SOURCES),"source_stats":source_stats,
+          "sources":[name for name,_ in SOURCES],
           "passed_count":len(final),"probe_label":args.probe_label,
           "network_scope":"github-hosted-runner; not carrier-specific",
           "results":final[:100]}
