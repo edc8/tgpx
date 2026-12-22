@@ -1,0 +1,117 @@
+name: Deploy carrier probes
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag to deploy
+        required: true
+        default: feature/socks5-telegram-pool
+        type: string
+      deploy_telecom:
+        description: Deploy to the China Telecom host
+        required: false
+        default: false
+        type: boolean
+      deploy_unicom:
+        description: Deploy to the China Unicom host
+        required: false
+        default: false
+        type: boolean
+      deploy_mobile:
+        description: Deploy to the China Mobile host
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  telecom:
+    if: ${{ inputs.deploy_telecom }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Telecom probe over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          PROBE_TOKEN: ${{ secrets.TELECOM_PROBE_TOKEN }}
+          PROBE_CARRIER: telecom
+          REF: ${{ inputs.ref }}
+        with:
+          host: ${{ secrets.TELECOM_SSH_HOST }}
+          username: ${{ secrets.TELECOM_SSH_USER }}
+          key: ${{ secrets.TELECOM_SSH_KEY }}
+          port: ${{ secrets.TELECOM_SSH_PORT || '22' }}
+          envs: PROBE_TOKEN,PROBE_CARRIER,REF
+          script: |
+            set -eu
+            mkdir -p "$HOME/tgpx-probe"
+            cd "$HOME/tgpx-probe"
+            if [ -d .git ]; then
+              git fetch origin "$REF"
+              git checkout -B "$REF" "origin/$REF"
+            else
+              git clone --branch "$REF" --single-branch https://github.com/edc8/tgpx.git .
+            fi
+            printf 'PROBE_TOKEN=%s\nPROBE_CARRIER=%s\nPROBE_PORT=8787\n' "$PROBE_TOKEN" "$PROBE_CARRIER" > .env
+            docker compose up -d --build
+            sleep 3
+            curl --fail --silent http://127.0.0.1:8787/health
+  unicom:
+    if: ${{ inputs.deploy_unicom }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Unicom probe over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          PROBE_TOKEN: ${{ secrets.UNICOM_PROBE_TOKEN }}
+          PROBE_CARRIER: unicom
+          REF: ${{ inputs.ref }}
+        with:
+          host: ${{ secrets.UNICOM_SSH_HOST }}
+          username: ${{ secrets.UNICOM_SSH_USER }}
+          key: ${{ secrets.UNICOM_SSH_KEY }}
+          port: ${{ secrets.UNICOM_SSH_PORT || '22' }}
+          envs: PROBE_TOKEN,PROBE_CARRIER,REF
+          script: |
+            set -eu
+            mkdir -p "$HOME/tgpx-probe"
+            cd "$HOME/tgpx-probe"
+            if [ -d .git ]; then
+              git fetch origin "$REF"
+              git checkout -B "$REF" "origin/$REF"
+            else
+              git clone --branch "$REF" --single-branch https://github.com/edc8/tgpx.git .
+            fi
+            printf 'PROBE_TOKEN=%s\nPROBE_CARRIER=%s\nPROBE_PORT=8787\n' "$PROBE_TOKEN" "$PROBE_CARRIER" > .env
+            docker compose up -d --build
+            sleep 3
+            curl --fail --silent http://127.0.0.1:8787/health
+  mobile:
+    if: ${{ inputs.deploy_mobile }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Mobile probe over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          PROBE_TOKEN: ${{ secrets.MOBILE_PROBE_TOKEN }}
+          PROBE_CARRIER: mobile
+          REF: ${{ inputs.ref }}
+        with:
+          host: ${{ secrets.MOBILE_SSH_HOST }}
+          username: ${{ secrets.MOBILE_SSH_USER }}
+          key: ${{ secrets.MOBILE_SSH_KEY }}
+          port: ${{ secrets.MOBILE_SSH_PORT || '22' }}
+          envs: PROBE_TOKEN,PROBE_CARRIER,REF
+          script: |
+            set -eu
+            mkdir -p "$HOME/tgpx-probe"
+            cd "$HOME/tgpx-probe"
+            if [ -d .git ]; then
+              git fetch origin "$REF"
+              git checkout -B "$REF" "origin/$REF"
+            else
+              git clone --branch "$REF" --single-branch https://github.com/edc8/tgpx.git .
+            fi
+            printf 'PROBE_TOKEN=%s\nPROBE_CARRIER=%s\nPROBE_PORT=8787\n' "$PROBE_TOKEN" "$PROBE_CARRIER" > .env
+            docker compose up -d --build
+            sleep 3
+            curl --fail --silent http://127.0.0.1:8787/health
