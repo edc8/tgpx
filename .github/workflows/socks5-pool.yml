@@ -39,7 +39,12 @@ jobs:
     needs: probe
     runs-on: ubuntu-latest
     steps:
+      # Re-resolve the branch head at publish time. A workflow re-run may
+      # otherwise check out the original event SHA and push a non-fast-forward commit.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
