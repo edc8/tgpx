@@ -10,7 +10,7 @@ def main():
     candidate_count=0
     for path in files:
         with open(path,encoding="utf-8") as f: data=json.load(f)
-        labels.append(data.get("probe_label","github-runner"))
+        labels.append(os.path.basename(os.path.dirname(path)).replace("socks5-probe-","") or data.get("probe_label","github-runner"))
         candidate_count=max(candidate_count,int(data.get("candidate_count",0)))
         for row in data.get("results",[]):
             if row.get("ok") is True:
@@ -23,7 +23,7 @@ def main():
             "proxy":proxy,"ok":True,
             "latency_ms":round(statistics.median(lat),1) if lat else None,
             "speed_mbps":round(statistics.median(spd),2) if spd else None,
-            "probes":sorted(set(x.get("probe_label","github-runner") for x in tests)),
+            "probes":sorted(set(os.path.basename(os.path.dirname(p)).replace("socks5-probe-","") for p in files if any(z.get("proxy")==proxy for z in json.load(open(p,encoding="utf-8")).get("results",[])))),
             "tests":len(tests),"telegram_reachable":True
         })
     results.sort(key=lambda x:((x["latency_ms"] if x["latency_ms"] is not None else 999999),-(x["speed_mbps"] or 0)))
