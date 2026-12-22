@@ -70,23 +70,28 @@ def test_one(proxy):
     try:
         s=socks_connect(proxy,TARGET_HOST,TARGET_PORT)
         latency=(time.perf_counter()-start)*1000
-        # TLS + small bounded download through the same SOCKS5 tunnel.
-        t0=time.perf_counter()
-        ctx=ssl.create_default_context()
-        tls=ctx.wrap_socket(s,server_hostname=SPEED_URL_HOST)
-        req=(f"GET {SPEED_PATH} HTTP/1.1\r\nHost: {SPEED_URL_HOST}\r\n"
-             "User-Agent: tgpx-monitor/1.0\r\nConnection: close\r\n\r\n").encode()
-        tls.sendall(req)
-        data=b""
-        while len(data)<600000:
-            chunk=tls.recv(min(65536,600000-len(data)))
-            if not chunk: break
-            data+=chunk
-        elapsed=max(time.perf_counter()-t0,0.001)
-        body=data.split(b"\r\n\r\n",1)[-1] if b"\r\n\r\n" in data else b""
-        mbps=(len(body)*8/1_000_000)/elapsed if body else 0
-        tls.close()
-        return {"proxy":proxy,"ok":True,"latency_ms":round(latency,1),"speed_mbps":round(mbps,2),"tested_at":int(time.time()),"source":"runner"}
+        s.close()  # Telegram CONNECT succeeded; close before independent speed test.
+        mbps=None
+        try:
+            speed_sock=socks_connect(proxy,SPEED_URL_HOST,443)
+            t0=time.perf_counter()
+            ctx=ssl.create_default_context()
+            tls=ctx.wrap_socket(speed_sock,server_hostname=SPEED_URL_HOST)
+            req=(f"GET {SPEED_PATH} HTTP/1.1\r\nHost: {SPEED_URL_HOST}\r\n"
+                 "User-Agent: tgpx-monitor/1.0\r\nConnection: close\r\n\r\n").encode()
+            tls.sendall(req)
+            data=b""
+            while len(data)<600000:
+                chunk=tls.recv(min(65536,600000-len(data)))
+                if not chunk: break
+                data+=chunk
+            elapsed=max(time.perf_counter()-t0,0.001)
+            body=data.split(b"\r\n\r\n",1)[-1] if b"\r\n\r\n" in data else b""
+            mbps=round((len(body)*8/1_000_000)/elapsed,2) if body else None
+            tls.close()
+        except Exception as speed_error:
+            print(f"[speed test] {proxy}: {speed_error}")
+        return {"proxy":proxy,"ok":True,"latency_ms":round(latency,1),"speed_mbps":mbps,"tested_at":int(time.time()),"source":"runner"}
     except Exception as e:
         return {"proxy":proxy,"ok":False,"error":str(e)[:140],"source":"runner"}
 
