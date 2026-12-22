@@ -31,7 +31,7 @@ def extract_entries(payload):
     seen=set()
     def add(value):
         if not isinstance(value,str): return
-        for m in re.finditer(r"(?<![\\w.])((?:\\d{1,3}\\.){3}\\d{1,3}):(\\d{1,5})(?!\\d)",value):
+        for m in re.finditer(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})(?!\d)",value):
             host,port=m.group(1),int(m.group(2))
             try:
                 if any(int(part)>255 for part in host.split(".")): continue
@@ -51,7 +51,7 @@ def extract_entries(payload):
             host=None
             for key in ("ip","host","hostname"):
                 value=obj.get(key)
-                if isinstance(value,str) and re.fullmatch(r"(?:\\d{1,3}\\.){3}\\d{1,3}",value):
+                if isinstance(value,str) and re.fullmatch(r"(?:\d{1,3}\.){3}\d{1,3}",value):
                     host=value; break
             port=obj.get("port")
             if host is not None and port is not None:
