@@ -24,6 +24,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/pool.py scripts/merge_results.py
       - name: Collect and test SOCKS5 nodes
         run: python scripts/pool.py --output "out" --probe-label "${{ matrix.probe }}"
       - uses: actions/upload-artifact@v4
