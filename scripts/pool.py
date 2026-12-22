@@ -10,12 +10,13 @@ from urllib.parse import quote
 import requests
 
 # Source order is intentional: independently verified / recently checked lists first.
+# API-first sources supplied for this pool. Legacy GitHub text lists are removed.
 SOURCES = [
-    ("vmheaven-verified", "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/main/verified/socks5.txt"),
-    ("monosans", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt"),
-    ("r00tee", "https://raw.githubusercontent.com/r00tee/Proxy-List/main/Socks5.txt"),
-    ("vmheaven", "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/main/socks5.txt"),
-    ("thespeedx", "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt"),
+    ("proxynest-api", "https://proxynest.live/api/proxies?protocol=socks5&sort=latency&limit=50"),
+    ("proxmint-api", "https://proxmint.com/api/free-proxies?protocol=socks5&sort=latency&pageSize=100"),
+    ("hproxy-api", "https://hproxy.com/api/proxy-list?protocol=socks5&format=json"),
+    ("proxyscrape-api", "https://api.proxyscrape.com/v4/free-proxy-list/get?request=displayproxies&protocol=socks5&timeout=3000&country=all"),
+    ("proxyspace-list", "https://proxyspace.pro/socks5.txt"),
 ]
 TARGET_HOST = "api.telegram.org"
 TARGET_PORT = 443
@@ -24,25 +25,61 @@ SPEED_PATH = "/__down?bytes=524288"
 TIMEOUT = 5
 MAX_CANDIDATES = 1500
 
+def extract_entries(payload):
+    """Extract IPv4:port pairs from plain text or common nested JSON API shapes."""
+    found=[]
+    seen=set()
+    def add(value):
+        if not isinstance(value,str): return
+        for m in re.finditer(r"(?<![\\w.])((?:\\d{1,3}\\.){3}\\d{1,3}):(\\d{1,5})(?!\\d)",value):
+            host,port=m.group(1),int(m.group(2))
+            try:
+                if any(int(part)>255 for part in host.split(".")): continue
+            except ValueError:
+                continue
+            if 1<=port<=65535:
+                item=f"{host}:{port}"
+                if item not in seen:
+                    seen.add(item); found.append(item)
+    def walk(obj):
+        if isinstance(obj,str):
+            add(obj)
+        elif isinstance(obj,dict):
+            # Common API representations: proxy="ip:port", or ip/host + port.
+            for key in ("proxy","proxy_address","proxyAddress","endpoint","ip_port","ipPort","address","server"):
+                add(obj.get(key))
+            host=None
+            for key in ("ip","host","hostname"):
+                value=obj.get(key)
+                if isinstance(value,str) and re.fullmatch(r"(?:\\d{1,3}\\.){3}\\d{1,3}",value):
+                    host=value; break
+            port=obj.get("port")
+            if host is not None and port is not None:
+                add(f"{host}:{port}")
+            for value in obj.values():
+                if isinstance(value,(dict,list)): walk(value)
+                elif isinstance(value,str): add(value)
+        elif isinstance(obj,list):
+            for value in obj: walk(value)
+    walk(payload)
+    return found
+
 def collect():
-    # Keep first-seen source order; never sort by IP (that discards source ranking).
+    # Preserve API ranking/source order; deduplicate across providers.
     found={}
     source_stats={}
     for source_name,url in SOURCES:
         count=0
         try:
-            r=requests.get(url, timeout=18, headers={"User-Agent":"tgpx-socks5-monitor/1.0"})
+            r=requests.get(url, timeout=20, headers={"User-Agent":"tgpx-socks5-monitor/2.0","Accept":"application/json,text/plain,*/*"})
             r.raise_for_status()
-            for line in r.text.splitlines():
-                line=line.strip()
-                m=re.search(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})(?!\d)", line)
-                if not m: continue
-                host,port=m.group(1),int(m.group(2))
-                if port < 1 or port > 65535: continue
-                try:
-                    if any(int(x)>255 for x in host.split(".")): continue
-                except ValueError: continue
-                proxy=f"{host}:{port}"
+            body=r.text
+            try:
+                payload=r.json() if ("json" in r.headers.get("content-type","").lower() or body.lstrip().startswith(("{","["))) else body
+            except ValueError:
+                payload=body
+            entries=extract_entries(payload)
+            for proxy in entries:
                 found.setdefault(proxy,[])
                 if source_name not in found[proxy]: found[proxy].append(source_name)
                 count+=1
