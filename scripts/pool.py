@@ -123,8 +123,8 @@ def test_one(proxy, probe_label="github-runner"):
         tls = ssl.create_default_context().wrap_socket(raw, server_hostname=SPEED_URL_HOST)
         latency = (time.perf_counter() - start) * 1000
         tls.settimeout(7)
-        request = (f"GET {SPEED_PATH} HTTP/1.1\\r\\nHost: {SPEED_URL_HOST}\\r\\n"
-                   "User-Agent: tgpx-speed-test/3.0\\r\\nConnection: close\\r\\n\\r\\n").encode()
+        request = (f"GET {SPEED_PATH} HTTP/1.1\r\nHost: {SPEED_URL_HOST}\r\n"
+                   "User-Agent: tgpx-speed-test/3.0\r\nConnection: close\r\n\r\n").encode()
         t0 = time.perf_counter()
         tls.sendall(request)
         chunks, total = [], 0
@@ -137,13 +137,13 @@ def test_one(proxy, probe_label="github-runner"):
         tls.close()
         elapsed = max(time.perf_counter()-t0, 0.001)
         response = b"".join(chunks)
-        headers, sep, body = response.partition(b"\\r\\n\\r\\n")
+        headers, sep, body = response.partition(b"\r\n\r\n")
         if not sep or not headers.startswith(b"HTTP/"):
             raise OSError("invalid HTTPS speed-test response")
         if b"transfer-encoding: chunked" in headers.lower():
             decoded = bytearray()
             while body:
-                line, marker, rest = body.partition(b"\\r\\n")
+                line, marker, rest = body.partition(b"\r\n")
                 if not marker:
                     break
                 try:
