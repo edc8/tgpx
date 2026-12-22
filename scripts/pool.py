@@ -166,15 +166,16 @@ def test_one(proxy, probe_label="github-runner"):
 
 def make_html(rows, configured):
     items=[]
-    for row in rows[:50]:
+    for row in rows[:200]:
         host,port=row["proxy"].rsplit(":",1)
-        link=f"https://t.me/socks?server={quote(host)}&port={quote(port)}"
+        params=f"server={quote(host,safe='')}&port={quote(port,safe='')}"
+        tg_link=f"tg://socks?{params}"
+        web_link=f"https://t.me/socks?{params}"
         lat=row.get("latency_ms")
         speed=row.get("speed_mbps")
-        carrier=", ".join(row.get("probes",[])) or "github-runner"
-        items.append(f"""<tr><td>{html.escape(row['proxy'])}</td><td>{lat if lat is not None else '—'} ms</td><td>{speed if speed is not None else '—'} Mbps</td><td>{html.escape(carrier)}</td><td><a href="{html.escape(link,quote=True)}">添加到 Telegram</a></td></tr>""")
-    status="GitHub 托管 Runner 多路独立抽样；不是中国电信/联通/移动真实网络出口测试"
-    return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TG SOCKS5 优选池</title><style>body{{font:16px system-ui;max-width:980px;margin:32px auto;padding:0 16px;background:#f5f7fb;color:#172033}}.tag{{padding:10px;background:#fff3cd;border-radius:8px}}table{{width:100%;border-collapse:collapse;background:white;margin-top:18px}}td,th{{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left}}a{{color:#0879cf}}small{{color:#667085}}</style><h1>Telegram SOCKS5 优选池</h1><p class="tag">{status}</p><p><small>仅列出通过 SOCKS5 握手并能连接 Telegram API 的节点。公共代理可能记录流量，勿用于敏感账号。</small></p><table><thead><tr><th>节点</th><th>延迟</th><th>速度</th><th>测试出口</th><th>配置</th></tr></thead><tbody>{''.join(items) or '<tr><td colspan="5">当前没有通过检测的节点</td></tr>'}</tbody></table><p><small>更新时间：{time.strftime('%Y-%m-%d %H:%M:%S UTC',time.gmtime())}</small></p></html>"""
+        sources=", ".join(row.get("sources",[])) or "public list"
+        items.append(f"""<tr><td class="ip">{html.escape(row['proxy'])}</td><td>{lat if lat is not None else '—'} ms</td><td>{speed if speed is not None else '—'} Mbps</td><td>{html.escape(sources)}</td><td class="actions"><a class="open" href="{html.escape(tg_link,quote=True)}">唤起 Telegram 配置</a> <a class="web" href="{html.escape(web_link,quote=True)}" target="_blank" rel="noopener">网页备用</a> <button type="button" data-link="{html.escape(tg_link,quote=True)}">复制配置链接</button></td></tr>""")
+    return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telegram SOCKS5 自动测速池</title><style>body{{font:16px system-ui;max-width:1100px;margin:28px auto;padding:0 14px;background:#f5f7fb;color:#172033}}.note{{padding:12px;background:#fff3cd;border-radius:8px}}table{{width:100%;border-collapse:collapse;background:white;margin-top:18px}}td,th{{padding:11px;border-bottom:1px solid #e5e7eb;text-align:left}}a,button{{display:inline-block;margin:2px;padding:8px 10px;border-radius:7px;text-decoration:none;border:0;font:inherit;font-size:13px;cursor:pointer}}.open{{background:#168acd;color:white}}.web{{background:#e9eef5;color:#172033}}button{{background:#e9eef5;color:#172033}}.ip{{font-weight:700;white-space:nowrap}}small{{color:#667085}}@media(max-width:720px){{table,tbody,tr,td{{display:block}}thead{{display:none}}tr{{background:white;margin:12px 0;padding:8px;border-radius:10px}}td{{border:0;padding:5px}}.actions{{display:flex;flex-wrap:wrap}}}}</style></head><body><h1>Telegram SOCKS5 自动测速池</h1><p class="note">点击“唤起 Telegram 配置”使用 tg://socks 深层链接直接打开 Telegram；如果浏览器未唤起客户端，请使用“网页备用”或复制配置链接。不同浏览器可能会显示外部应用确认提示。</p><p><small>只做 SOCKS5 握手和 HTTPS 下载测速；公共代理不保证长期可用，请勿用于敏感账号。</small></p><p>本轮测通：{len(rows)} 个；按速度从高到低排列。</p><table><thead><tr><th>代理</th><th>延迟</th><th>下载速度</th><th>来源</th><th>操作</th></tr></thead><tbody>{''.join(items) or '<tr><td colspan="5">本轮没有测通的节点</td></tr>'}</tbody></table><p><small>更新时间：{time.strftime('%Y-%m-%d %H:%M:%S UTC',time.gmtime())}</small></p><script>document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.dataset.link);b.textContent='已复制配置链接'}}catch(e){{b.textContent='请手动复制：'+b.dataset.link}}}}));</script></body></html>"""
 
 def main():
     ap=argparse.ArgumentParser()
