@@ -8,11 +8,13 @@ def main():
     by_proxy={}
     labels=[]
     candidate_count=0
+    source_names=set()
     for path in files:
         with open(path,encoding="utf-8") as f: data=json.load(f)
         label=os.path.basename(os.path.dirname(path)).replace("socks5-probe-","") or data.get("probe_label","github-runner")
         labels.append(label)
         candidate_count=max(candidate_count,int(data.get("candidate_count",0)))
+        source_names.update(data.get("sources",[]))
         for row in data.get("results",[]):
             if row.get("ok") is True and row.get("telegram_reachable") is True:
                 by_proxy.setdefault(row["proxy"],[]).append((row,label))
@@ -45,7 +47,7 @@ def main():
     payload={"updated_at":int(time.time()),"candidate_count":candidate_count,
         "passed_count":len(results),"probe_count":len(set(labels)),
         "probe_labels":sorted(set(labels)),
-        "source_names":["vmheaven-verified","monosans","r00tee","vmheaven","thespeedx"],
+        "source_names":sorted(source_names),
         "quality_policy":{"min_independent_runners":2,"max_latency_ms":500,"min_speed_mbps":2},
         "rejected":rejected,
         "network_scope":"GitHub-hosted runners only; not China Telecom/Unicom/Mobile access networks",
