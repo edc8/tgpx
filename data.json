@@ -1,7 +1,7 @@
 {
-  "updated_at": 1797926569,
+  "updated_at": 1797929070,
   "candidate_count": 1500,
-  "passed_count": 0,
+  "passed_count": 1,
   "probe_count": 3,
   "probe_labels": [
     "runner-a",
@@ -9,11 +9,9 @@
     "runner-c"
   ],
   "source_names": [
-    "vmheaven-verified",
-    "monosans",
-    "r00tee",
-    "vmheaven",
-    "thespeedx"
+    "proxmint-api",
+    "proxyscrape-api",
+    "proxyspace-list"
   ],
   "quality_policy": {
     "min_independent_runners": 2,
@@ -21,11 +19,32 @@
     "min_speed_mbps": 2
   },
   "rejected": {
-    "need_two_runners": 139,
-    "latency_over_500ms": 74,
+    "need_two_runners": 135,
+    "latency_over_500ms": 66,
     "speed_under_2mbps_or_missing": 0
   },
   "network_scope": "GitHub-hosted runners only; not China Telecom/Unicom/Mobile access networks",
   "test_note": "Strict list: Telegram TLS/HTTP success, >=2 independent GitHub runners, median latency <=500ms and measured speed >=2Mbps. Not a mainland carrier test.",
-  "results": []
+  "results": [
+    {
+      "proxy": "159.89.177.19:1080",
+      "ok": true,
+      "latency_ms": 381.3,
+      "speed_mbps": 27.2,
+      "probes": [
+        "runner-a",
+        "runner-b",
+        "runner-c"
+      ],
+      "tests": 3,
+      "source_names": [
+        "proxmint-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ],
+      "quality_score": 89.07,
+      "telegram_reachable": true,
+      "quality": "strict"
+    }
+  ]
 }

@@ -19,10 +19,16 @@ details{background:white;border-radius:12px;padding:13px;margin-top:14px}summary
 <div class="notice"><b>使用说明：</b>点击“添加到 Telegram”后，在 Telegram 确认添加并启用代理。若没有跳转，请使用“直接唤起”或复制地址后手动配置。公共代理不可信，请勿用于敏感账号。</div>
 <div class="notice">严格优选标准：至少 2 个独立 Runner 复测成功、Telegram TLS/HTTP 验证通过、延迟不高于 500ms、实测速率不低于 2Mbps。检测来自 GitHub 云端，不是中国大陆三网实测；不达标节点不会进入优选榜。</div>
 <div class="toolbar"><input id="filter" type="search" placeholder="搜索 IP 或端口" aria-label="搜索 IP 或端口"></div>
-<div class="count">当前 0 个严格优选节点（2 个以上 Runner、≤500ms、≥2Mbps） · 更新时间：2026-12-22 08:02:49 UTC</div>
-<section id="list"><article class="card">当前没有通过 Telegram 检测的节点，请稍后刷新。</article></section>
+<div class="count">当前 1 个严格优选节点（2 个以上 Runner、≤500ms、≥2Mbps） · 更新时间：2026-12-22 08:44:30 UTC</div>
+<section id="list">
+        <article class="card">
+          <div class="top"><div class="ip">159.89.177.19:1080</div><span class="rank">严格优选</span></div>
+          <div class="stats"><div><small>延迟</small><strong>381.3 ms</strong></div><div><small>下载速度</small><strong>27.2 Mbps</strong></div><div><small>独立样本</small><strong>3 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=159.89.177.19&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=159.89.177.19&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="159.89.177.19:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b, runner-c</small>
+        </article></section>
 <details><summary>安卓手动添加方法</summary><ol><li>打开 Telegram，进入“设置”→“数据和存储”→“代理设置”。</li><li>选择“添加代理”→“SOCKS5”。</li><li>填写上方卡片中的服务器 IP 和端口。</li><li>用户名和密码留空，保存后启用代理。</li></ol><p>若 Telegram 没有出现在链接打开选项中，请先安装/更新官方 Telegram，并检查安卓“默认打开链接”设置。</p></details>
-<footer>更新时间：2026-12-22 08:02:49 UTC<br>仅供连通性参考；节点可能随时失效。</footer>
+<footer>更新时间：2026-12-22 08:44:30 UTC<br>仅供连通性参考；节点可能随时失效。</footer>
 </main>
 <script>
 document.getElementById('filter').addEventListener('input',function(){const q=this.value.trim().toLowerCase();document.querySelectorAll('.card').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));});
