@@ -11,7 +11,27 @@
 
 ## 三网探针自动部署
 
-仓库提供 Docker 探针服务。每个运营商节点只需部署一次，容器会常驻运行；代理池每轮自动把候选清单发给三个探针，探针返回本网络下的 Telegram 延迟和测速结果。
+仓库提供 Docker 探针服务，以及 GitHub Actions 的 SSH 一键部署工作流。每个运营商节点只需配置一次 SSH 连接和 Token；勾选部署项后，工作流会自动更新代码、写入对应运营商标签与 Token、构建并重启容器。
+
+### SSH 自动部署所需 Secrets
+
+每家运营商分别配置以下 Repository secrets（不要复用不同运营商的 Token）：
+
+| 电信 | 联通 | 移动 |
+|---|---|---|
+| `TELECOM_SSH_HOST` | `UNICOM_SSH_HOST` | `MOBILE_SSH_HOST` |
+| `TELECOM_SSH_USER` | `UNICOM_SSH_USER` | `MOBILE_SSH_USER` |
+| `TELECOM_SSH_KEY` | `UNICOM_SSH_KEY` | `MOBILE_SSH_KEY` |
+| `TELECOM_SSH_PORT` | `UNICOM_SSH_PORT` | `MOBILE_SSH_PORT` |
+| `TELECOM_PROBE_TOKEN` | `UNICOM_PROBE_TOKEN` | `MOBILE_PROBE_TOKEN` |
+
+SSH 用户必须能运行 Docker Compose。主机需要提前安装 Docker Engine、Docker Compose 插件，并允许 GitHub Actions runner 通过 SSH 访问。SSH 端口默认 22。
+
+### 点击部署
+
+进入 Actions → **Deploy carrier probes** → Run workflow，填写要部署的 ref（默认当前功能分支），勾选实际拥有的运营商主机，然后运行。工作流逐台 SSH 部署并执行本机健康检查。部署成功后，还要将对应 HTTPS `/probe` 地址写入 `TELECOM_PROBE_URL`、`UNICOM_PROBE_URL`、`MOBILE_PROBE_URL`；中央代理池使用同名 `*_PROBE_TOKEN` 调用探针。
+
+探针服务默认监听主机 TCP 8787。生产环境请通过 HTTPS 反向代理发布 `/probe`，并限制来源；不要直接以明文 HTTP 将 Bearer Token 暴露在公网。探针容器本身不自动申请域名或 TLS 证书。
 
 ### 1. 每个运营商节点执行
 
