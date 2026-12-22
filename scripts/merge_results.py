@@ -12,19 +12,21 @@ def main():
         with open(path,encoding="utf-8") as f: data=json.load(f)
         labels.append(os.path.basename(os.path.dirname(path)).replace("socks5-probe-","") or data.get("probe_label","github-runner"))
         candidate_count=max(candidate_count,int(data.get("candidate_count",0)))
+        label=os.path.basename(os.path.dirname(path)).replace("socks5-probe-","") or data.get("probe_label","github-runner")
         for row in data.get("results",[]):
             if row.get("ok") is True:
-                by_proxy.setdefault(row["proxy"],[]).append(row)
+                by_proxy.setdefault(row["proxy"],[]).append((row,label))
     results=[]
     for proxy,tests in by_proxy.items():
-        lat=[float(x["latency_ms"]) for x in tests if x.get("latency_ms") is not None]
-        spd=[float(x["speed_mbps"]) for x in tests if x.get("speed_mbps") is not None]
+        samples=[x[0] for x in tests]
+        lat=[float(x["latency_ms"]) for x in samples if x.get("latency_ms") is not None]
+        spd=[float(x["speed_mbps"]) for x in samples if x.get("speed_mbps") is not None]
         results.append({
             "proxy":proxy,"ok":True,
             "latency_ms":round(statistics.median(lat),1) if lat else None,
             "speed_mbps":round(statistics.median(spd),2) if spd else None,
-            "probes":sorted(set(os.path.basename(os.path.dirname(p)).replace("socks5-probe-","") for p in files if any(z.get("proxy")==proxy for z in json.load(open(p,encoding="utf-8")).get("results",[])))),
-            "tests":len(tests),"telegram_reachable":True
+            "probes":sorted(set(x[1] for x in tests)),
+            "tests":len(samples),"telegram_reachable":True
         })
     results.sort(key=lambda x:((x["latency_ms"] if x["latency_ms"] is not None else 999999),-(x["speed_mbps"] or 0)))
     os.makedirs("docs",exist_ok=True)
