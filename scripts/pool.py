@@ -28,7 +28,7 @@ def collect():
             r.raise_for_status()
             for line in r.text.splitlines():
                 line=line.strip()
-                m=re.search(r"(?<![\\w.])((?:\\d{1,3}\\.){3}\\d{1,3}):(\\d{1,5})(?!\\d)", line)
+                m=re.search(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})(?!\d)", line)
                 if not m: continue
                 host,port=m.group(1),int(m.group(2))
                 if port < 1 or port > 65535: continue
@@ -52,10 +52,10 @@ def socks_connect(proxy, host, port, timeout=TIMEOUT):
     ip,p=proxy.rsplit(":",1)
     s=socket.create_connection((ip,int(p)),timeout=timeout)
     s.settimeout(timeout)
-    s.sendall(b"\\x05\\x01\\x00")
-    if recv_exact(s,2)!=b"\\x05\\x00": raise OSError("SOCKS5 no-auth unavailable")
+    s.sendall(b"\x05\x01\x00")
+    if recv_exact(s,2)!=b"\x05\x00": raise OSError("SOCKS5 no-auth unavailable")
     h=host.encode("idna")
-    s.sendall(b"\\x05\\x01\\x00\\x03"+bytes([len(h)])+h+int(port).to_bytes(2,"big"))
+    s.sendall(b"\x05\x01\x00\x03"+bytes([len(h)])+h+int(port).to_bytes(2,"big"))
     head=recv_exact(s,4)
     if head[0]!=5 or head[1]!=0: raise OSError(f"CONNECT rejected: {head[1]}")
     atyp=head[3]
@@ -77,8 +77,8 @@ def test_one(proxy):
             t0=time.perf_counter()
             ctx=ssl.create_default_context()
             tls=ctx.wrap_socket(speed_sock,server_hostname=SPEED_URL_HOST)
-            req=(f"GET {SPEED_PATH} HTTP/1.1\\r\\nHost: {SPEED_URL_HOST}\\r\\n"
-                 "User-Agent: tgpx-monitor/1.0\\r\\nConnection: close\\r\\n\\r\\n").encode()
+            req=(f"GET {SPEED_PATH} HTTP/1.1\r\nHost: {SPEED_URL_HOST}\r\n"
+                 "User-Agent: tgpx-monitor/1.0\r\nConnection: close\r\n\r\n").encode()
             tls.sendall(req)
             data=b""
             while len(data)<600000:
@@ -86,7 +86,7 @@ def test_one(proxy):
                 if not chunk: break
                 data+=chunk
             elapsed=max(time.perf_counter()-t0,0.001)
-            body=data.split(b"\\r\\n\\r\\n",1)[-1] if b"\\r\\n\\r\\n" in data else b""
+            body=data.split(b"\r\n\r\n",1)[-1] if b"\r\n\r\n" in data else b""
             mbps=round((len(body)*8/1_000_000)/elapsed,2) if body else None
             tls.close()
         except Exception as speed_error:
@@ -97,31 +97,32 @@ def test_one(proxy):
 
 def remote_probe(url, token, proxies, carrier):
     if not url or not token: return []
-    try:
-        r=requests.post(url, json={"proxies":proxies}, timeout=120,
-                       headers={"User-Agent":"tgpx-socks5-monitor/1.0","Authorization":"Bearer "+token})
-        r.raise_for_status()
-        payload=r.json()
-        if payload.get("carrier") != carrier: raise ValueError("probe carrier label mismatch")
-        rows=payload.get("results",[])
-        if not isinstance(rows,list): raise ValueError("results must be a list")
-        clean=[]
-        allowed=set(proxies)
-        for row in rows:
-            if not isinstance(row,dict) or row.get("proxy") not in allowed or row.get("ok") is not True:
-                continue
-            try:
-                latency=float(row["latency_ms"])
-                speed=float(row["speed_mbps"]) if row.get("speed_mbps") is not None else None
-                if latency < 0 or (speed is not None and speed < 0): continue
-            except (KeyError,TypeError,ValueError):
-                continue
-            clean.append({"proxy":row["proxy"],"ok":True,"latency_ms":latency,
-                          "speed_mbps":speed,"tested_at":int(time.time()),"source":carrier})
-        return clean
-    except Exception as e:
-        print(f"[{carrier} probe error] {e}")
-        return []
+    clean=[]
+    for offset in range(0,len(proxies),200):
+        batch=proxies[offset:offset+200]
+        try:
+            r=requests.post(url, json={"proxies":batch}, timeout=150,
+                           headers={"User-Agent":"tgpx-socks5-monitor/1.0","Authorization":"Bearer "+token})
+            r.raise_for_status()
+            payload=r.json()
+            if payload.get("carrier") != carrier: raise ValueError("probe carrier label mismatch")
+            rows=payload.get("results",[])
+            if not isinstance(rows,list): raise ValueError("results must be a list")
+            allowed=set(batch)
+            for row in rows:
+                if not isinstance(row,dict) or row.get("proxy") not in allowed or row.get("ok") is not True:
+                    continue
+                try:
+                    latency=float(row["latency_ms"])
+                    speed=float(row["speed_mbps"]) if row.get("speed_mbps") is not None else None
+                    if latency < 0 or (speed is not None and speed < 0): continue
+                except (KeyError,TypeError,ValueError):
+                    continue
+                clean.append({"proxy":row["proxy"],"ok":True,"latency_ms":latency,
+                              "speed_mbps":speed,"tested_at":int(time.time()),"source":carrier})
+        except Exception as e:
+            print(f"[{carrier} probe error] batch {offset//200+1}: {e}")
+    return clean
 
 def make_html(rows, configured):
     items=[]
