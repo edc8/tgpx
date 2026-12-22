@@ -116,44 +116,53 @@ def socks_connect(proxy, host, port, timeout=TIMEOUT):
     return s
 
 def test_one(proxy, probe_label="github-runner"):
-    start=time.perf_counter()
+    start = time.perf_counter()
     try:
-        # A successful SOCKS CONNECT alone is insufficient: complete a verified
-        # TLS handshake with Telegram and require an HTTP response from its API host.
-        s=socks_connect(proxy,TARGET_HOST,TARGET_PORT)
-        ctx=ssl.create_default_context()
-        tls=ctx.wrap_socket(s,server_hostname=TARGET_HOST)
-        tls.settimeout(TIMEOUT)
-        latency=(time.perf_counter()-start)*1000
-        tls.sendall(b"HEAD / HTTP/1.1\r\nHost: api.telegram.org\r\nUser-Agent: tgpx-monitor/1.0\r\nConnection: close\r\n\r\n")
-        response=tls.recv(4096)
-        if not response.startswith(b"HTTP/"):
-            raise OSError("Telegram TLS connected but no valid HTTP response")
+        # Basic SOCKS5 tunnel + HTTPS download test. No Telegram-specific gate.
+        raw = socks_connect(proxy, SPEED_URL_HOST, 443, timeout=4)
+        tls = ssl.create_default_context().wrap_socket(raw, server_hostname=SPEED_URL_HOST)
+        latency = (time.perf_counter() - start) * 1000
+        tls.settimeout(7)
+        request = (f"GET {SPEED_PATH} HTTP/1.1\\r\\nHost: {SPEED_URL_HOST}\\r\\n"
+                   "User-Agent: tgpx-speed-test/3.0\\r\\nConnection: close\\r\\n\\r\\n").encode()
+        t0 = time.perf_counter()
+        tls.sendall(request)
+        chunks, total = [], 0
+        while total < 600000:
+            block = tls.recv(min(65536, 600000-total))
+            if not block:
+                break
+            chunks.append(block)
+            total += len(block)
         tls.close()
-        mbps=None
-        try:
-            speed_sock=socks_connect(proxy,SPEED_URL_HOST,443)
-            t0=time.perf_counter()
-            ctx=ssl.create_default_context()
-            tls=ctx.wrap_socket(speed_sock,server_hostname=SPEED_URL_HOST)
-            req=(f"GET {SPEED_PATH} HTTP/1.1\r\nHost: {SPEED_URL_HOST}\r\n"
-                 "User-Agent: tgpx-monitor/1.0\r\nConnection: close\r\n\r\n").encode()
-            tls.sendall(req)
-            data=b""
-            while len(data)<600000:
-                chunk=tls.recv(min(65536,600000-len(data)))
-                if not chunk: break
-                data+=chunk
-            elapsed=max(time.perf_counter()-t0,0.001)
-            body=data.split(b"\r\n\r\n",1)[-1] if b"\r\n\r\n" in data else b""
-            mbps=round((len(body)*8/1_000_000)/elapsed,2) if body else None
-            tls.close()
-        except Exception as speed_error:
-            print(f"[speed test] {proxy}: {speed_error}")
-        return {"proxy":proxy,"ok":True,"latency_ms":round(latency,1),"speed_mbps":mbps,
-                "tested_at":int(time.time()),"source":probe_label,"telegram_tls_ok":True}
+        elapsed = max(time.perf_counter()-t0, 0.001)
+        response = b"".join(chunks)
+        headers, sep, body = response.partition(b"\\r\\n\\r\\n")
+        if not sep or not headers.startswith(b"HTTP/"):
+            raise OSError("invalid HTTPS speed-test response")
+        if b"transfer-encoding: chunked" in headers.lower():
+            decoded = bytearray()
+            while body:
+                line, marker, rest = body.partition(b"\\r\\n")
+                if not marker:
+                    break
+                try:
+                    size = int(line.split(b";",1)[0],16)
+                except ValueError:
+                    break
+                if size == 0 or len(rest) < size+2:
+                    break
+                decoded.extend(rest[:size])
+                body = rest[size+2:]
+            body = bytes(decoded)
+        if not body:
+            raise OSError("empty speed-test response")
+        speed = round(len(body)*8/elapsed/1000000, 2)
+        return {"proxy":proxy,"ok":True,"latency_ms":round(latency,1),
+                "speed_mbps":speed,"bytes":len(body),"probes":[probe_label],
+                "tests":1,"telegram_reachable":False}
     except Exception as e:
-        return {"proxy":proxy,"ok":False,"error":str(e)[:140],"source":probe_label}
+        return {"proxy":proxy,"ok":False,"error":str(e)[:140],"probes":[probe_label]}
 
 def make_html(rows, configured):
     items=[]
@@ -174,34 +183,23 @@ def main():
     args=ap.parse_args()
     candidates,source_stats=collect()
     print(f"Collected {len(candidates)} unique SOCKS5 candidates from {len(SOURCES)} sources")
-    runner=[]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=40) as pool:
+    passed=[]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=100) as pool:
         for result in pool.map(lambda item: test_one(item[0],args.probe_label) | {"sources":item[1]},candidates):
-            if result.get("ok"): runner.append(result)
-    rows={}
-    for r in runner:
-        p=r.get("proxy")
-        if not r.get("ok") or not p: continue
-        rows.setdefault(p,[]).append(r)
-    final=[]
-    for proxy,tests in rows.items():
-        lat=[float(x["latency_ms"]) for x in tests if x.get("latency_ms") is not None]
-        spd=[float(x["speed_mbps"]) for x in tests if x.get("speed_mbps") is not None]
-        probes=sorted(set(x["source"] for x in tests))
-        final.append({"proxy":proxy,"ok":True,"latency_ms":round(statistics.median(lat),1) if lat else None,
-          "speed_mbps":round(statistics.median(spd),2) if spd else None,"probes":probes,
-          "tests":len(tests),"telegram_reachable":True,"sources":sorted(set(s for x in tests for s in x.get("sources",[])))})
-    final.sort(key=lambda x: ((x["latency_ms"] if x["latency_ms"] is not None else 999999),
-                              -(x["speed_mbps"] or 0)))
+            if result.get("ok"):
+                passed.append(result)
+    passed.sort(key=lambda x: (-(x.get("speed_mbps") or 0), x.get("latency_ms") or 999999))
     os.makedirs(args.output,exist_ok=True)
     data={"updated_at":int(time.time()),"candidate_count":len(candidates),
           "source_count":len(SOURCES),"source_stats":source_stats,
           "sources":[name for name,_ in SOURCES],
-          "passed_count":len(final),"probe_label":args.probe_label,
-          "network_scope":"github-hosted-runner; not carrier-specific",
-          "results":final[:100]}
-    with open(os.path.join(args.output,"data.json"),"w",encoding="utf-8") as f: json.dump(data,f,ensure_ascii=False,indent=2)
-    with open(os.path.join(args.output,"index.html"),"w",encoding="utf-8") as f: f.write(make_html(final,False))
-    print(f"Passed {len(final)}; wrote {args.output}/data.json and index.html")
+          "passed_count":len(passed),"probe_label":args.probe_label,
+          "test_method":"SOCKS5 handshake + Cloudflare HTTPS download speed test; no multi-runner or fixed speed threshold",
+          "results":passed[:200]}
+    with open(os.path.join(args.output,"data.json"),"w",encoding="utf-8") as f:
+        json.dump(data,f,ensure_ascii=False,indent=2)
+    with open(os.path.join(args.output,"index.html"),"w",encoding="utf-8") as f:
+        f.write(make_html(passed,False))
+    print(f"Speed test passed: {len(passed)}/{len(candidates)}; published all passing nodes")
 
 if __name__=="__main__": main()
