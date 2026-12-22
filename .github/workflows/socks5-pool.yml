@@ -23,8 +23,11 @@ jobs:
       - name: Collect and test SOCKS5 nodes
         env:
           TELECOM_PROBE_URL: ${{ secrets.TELECOM_PROBE_URL }}
+          TELECOM_PROBE_TOKEN: ${{ secrets.TELECOM_PROBE_TOKEN }}
           UNICOM_PROBE_URL: ${{ secrets.UNICOM_PROBE_URL }}
+          UNICOM_PROBE_TOKEN: ${{ secrets.UNICOM_PROBE_TOKEN }}
           MOBILE_PROBE_URL: ${{ secrets.MOBILE_PROBE_URL }}
+          MOBILE_PROBE_TOKEN: ${{ secrets.MOBILE_PROBE_TOKEN }}
         run: python scripts/pool.py --output docs
       - name: Commit refreshed results
         run: |
