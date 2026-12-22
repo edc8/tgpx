@@ -1,0 +1,15 @@
+services:
+  probe:
+    build: .
+    container_name: tgpx-probe
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${PROBE_PORT:-8787}:8787"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
