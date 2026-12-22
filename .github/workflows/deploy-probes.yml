@@ -5,7 +5,7 @@ on:
       ref:
         description: Branch or tag to deploy
         required: true
-        default: feature/socks5-telegram-pool
+        default: main
         type: string
       deploy_telecom:
         description: Deploy to the China Telecom host
