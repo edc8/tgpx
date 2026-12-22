@@ -5,6 +5,7 @@ Run one instance on each genuinely different carrier network. It only tests
 IP:port values explicitly submitted by the central pool; it never scans ports.
 """
 from __future__ import annotations
+import concurrent.futures
 import hmac
 import ipaddress
 import json
@@ -67,7 +68,8 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(proxies, list) or len(proxies) > MAX_ITEMS:
                 return self.send_json(400, {"error": "proxies must be a list of at most 200 items"})
             proxies = list(dict.fromkeys(x for x in proxies if valid_proxy(x)))
-            results = [test_one(proxy) for proxy in proxies]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=30) as pool:
+                results = list(pool.map(test_one, proxies))
             return self.send_json(200, {"carrier": CARRIER, "results": results})
         except Exception:
             return self.send_json(400, {"error": "invalid request"})
