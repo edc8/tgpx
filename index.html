@@ -1,1 +1,456 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TG SOCKS5 优选池</title><style>body{font:16px system-ui;max-width:980px;margin:32px auto;padding:0 16px;background:#f5f7fb;color:#172033}.tag{padding:10px;background:#fff3cd;border-radius:8px}table{width:100%;border-collapse:collapse;background:white;margin-top:18px}td,th{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left}a{color:#0879cf}small{color:#667085}</style><h1>Telegram SOCKS5 优选池</h1><p class="tag">GitHub Actions 多 Runner 并行抽样，不代表中国电信/联通/移动真实网络出口。</p><p><small>仅列出通过 SOCKS5 握手并能连接 Telegram API 的节点。公共代理可能记录流量，勿用于敏感账号。</small></p><table><thead><tr><th>节点</th><th>延迟</th><th>速度</th><th>测试 Runner</th><th>配置</th></tr></thead><tbody><tr><td>141.148.8.171:1080</td><td>93.7 ms</td><td>14.9 Mbps</td><td>runner-c</td><td><a href='https://t.me/socks?server=141.148.8.171&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>107.152.98.5:4145</td><td>133.0 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=107.152.98.5&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.239.1:4145</td><td>133.3 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.239.1&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>104.200.135.46:4145</td><td>133.4 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=104.200.135.46&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>104.37.135.145:4145</td><td>133.4 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=104.37.135.145&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>107.181.161.81:4145</td><td>133.5 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=107.181.161.81&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.231.38:4145</td><td>133.6 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.231.38&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.226.214:4145</td><td>134.2 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.226.214&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.236.97:4145</td><td>134.7 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.236.97&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.228.193:4145</td><td>134.8 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.228.193&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.229.249:4145</td><td>136.3 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.229.249&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.235.9:4145</td><td>137.1 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.235.9&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>107.181.168.145:4145</td><td>138.1 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=107.181.168.145&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>104.200.152.30:4145</td><td>138.7 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=104.200.152.30&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.237.38:4145</td><td>138.9 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.237.38&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.237.34:4145</td><td>139.6 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.237.34&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>142.54.232.6:4145</td><td>156.3 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=142.54.232.6&amp;port=4145'>添加到 Telegram</a></td></tr><tr><td>148.230.146.98:1080</td><td>287.7 ms</td><td>— Mbps</td><td>runner-b, runner-c</td><td><a href='https://t.me/socks?server=148.230.146.98&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>139.162.78.109:1080</td><td>359.0 ms</td><td>3.71 Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=139.162.78.109&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.13:1080</td><td>416.5 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.13&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.18:1080</td><td>417.0 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.18&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.23:3128</td><td>417.6 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.23&amp;port=3128'>添加到 Telegram</a></td></tr><tr><td>145.220.227.14:3128</td><td>419.9 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.14&amp;port=3128'>添加到 Telegram</a></td></tr><tr><td>145.220.227.13:1081</td><td>422.0 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.13&amp;port=1081'>添加到 Telegram</a></td></tr><tr><td>145.220.227.23:8080</td><td>422.6 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.23&amp;port=8080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.36:1080</td><td>422.7 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.36&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.18:8080</td><td>423.1 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.18&amp;port=8080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.27:1080</td><td>423.4 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.27&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.23:1081</td><td>428.5 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.23&amp;port=1081'>添加到 Telegram</a></td></tr><tr><td>145.220.227.24:8080</td><td>429.2 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.24&amp;port=8080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.13:3128</td><td>429.5 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.13&amp;port=3128'>添加到 Telegram</a></td></tr><tr><td>145.220.227.38:8080</td><td>430.1 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.38&amp;port=8080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.13:8080</td><td>430.7 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.13&amp;port=8080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.38:3128</td><td>430.9 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.38&amp;port=3128'>添加到 Telegram</a></td></tr><tr><td>145.220.227.38:1080</td><td>431.0 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.38&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.25:1080</td><td>431.3 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.25&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.18:1081</td><td>431.3 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.18&amp;port=1081'>添加到 Telegram</a></td></tr><tr><td>145.220.227.18:3128</td><td>431.3 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.18&amp;port=3128'>添加到 Telegram</a></td></tr><tr><td>145.220.227.23:1080</td><td>432.0 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.23&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>145.220.227.34:3128</td><td>432.1 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.34&amp;port=3128'>添加到 Telegram</a></td></tr><tr><td>145.220.227.38:1081</td><td>433.6 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.38&amp;port=1081'>添加到 Telegram</a></td></tr><tr><td>145.220.227.2:3128</td><td>434.0 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=145.220.227.2&amp;port=3128'>添加到 Telegram</a></td></tr><tr><td>148.230.166.45:1080</td><td>435.4 ms</td><td>3.17 Mbps</td><td>runner-a, runner-b</td><td><a href='https://t.me/socks?server=148.230.166.45&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>13.239.253.213:14593</td><td>466.8 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=13.239.253.213&amp;port=14593'>添加到 Telegram</a></td></tr><tr><td>13.208.246.143:46020</td><td>481.4 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=13.208.246.143&amp;port=46020'>添加到 Telegram</a></td></tr><tr><td>13.203.208.22:20517</td><td>674.5 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=13.203.208.22&amp;port=20517'>添加到 Telegram</a></td></tr><tr><td>139.59.1.14:1080</td><td>682.7 ms</td><td>2.09 Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=139.59.1.14&amp;port=1080'>添加到 Telegram</a></td></tr><tr><td>108.137.124.195:5243</td><td>691.9 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=108.137.124.195&amp;port=5243'>添加到 Telegram</a></td></tr><tr><td>13.203.226.116:23520</td><td>701.4 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=13.203.226.116&amp;port=23520'>添加到 Telegram</a></td></tr><tr><td>13.209.65.136:30223</td><td>752.9 ms</td><td>— Mbps</td><td>runner-a, runner-b, runner-c</td><td><a href='https://t.me/socks?server=13.209.65.136&amp;port=30223'>添加到 Telegram</a></td></tr></tbody></table><p><small>更新时间：2026-12-22 07:33:01 UTC</small></p></html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#168acd"><title>TG SOCKS5 手机优选池</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172033;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#168acd;color:white;padding:22px 16px 20px}header h1{font-size:23px;margin:0 0 5px}header p{margin:0;opacity:.92;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 12px 36px}.notice{background:#fff7df;border:1px solid #f2dfa5;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px}
+.toolbar{display:flex;gap:8px;margin:12px 0}input{min-width:0;flex:1;padding:12px;border:1px solid #d5dce6;border-radius:10px;font-size:15px;background:white}
+.count{color:#64748b;font-size:13px;margin:10px 2px}.card{background:white;border:1px solid #e4e9f0;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #17203308}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.ip{font-size:18px;font-weight:750;overflow-wrap:anywhere}.rank{font-size:11px;color:#087a52;background:#e7f7ef;padding:4px 7px;border-radius:20px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stats div{background:#f6f8fb;padding:8px;border-radius:9px}.stats small,.muted{display:block;color:#718096;font-size:11px}.stats strong{font-size:14px;display:block;margin-top:3px}
+.actions{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:7px;margin-bottom:9px}.actions a,.actions button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;border:0;border-radius:9px;padding:8px 5px;text-decoration:none;font-size:13px;font-weight:650}
+.primary{background:#168acd;color:white}.secondary{background:#e8f4fc;color:#0876b5}.copy{background:#edf0f4;color:#344054}
+details{background:white;border-radius:12px;padding:13px;margin-top:14px}summary{font-weight:700;cursor:pointer}details p,details li{font-size:13px;color:#475569}footer{text-align:center;color:#718096;font-size:12px;padding:18px 0}
+@media(min-width:650px){.card{padding:17px}.actions{max-width:460px}}
+</style></head><body>
+<header><h1>Telegram SOCKS5 优选池</h1><p>自动检测 · 手机一键添加 · 定时更新</p></header>
+<main>
+<div class="notice"><b>使用说明：</b>点击“添加到 Telegram”后，在 Telegram 确认添加并启用代理。若没有跳转，请使用“直接唤起”或复制地址后手动配置。公共代理不可信，请勿用于敏感账号。</div>
+<div class="notice">检测说明：节点已通过 SOCKS5 连接、Telegram 域名 TLS 握手及 HTTP 响应检测。检测来自 GitHub 云端 Runner，不等于你的手机网络实测；部分网络可能屏蔽节点。</div>
+<div class="toolbar"><input id="filter" type="search" placeholder="搜索 IP 或端口" aria-label="搜索 IP 或端口"></div>
+<div class="count">当前 71 个通过检测的节点 · 更新时间：2026-12-22 07:40:48 UTC</div>
+<section id="list">
+        <article class="card">
+          <div class="top"><div class="ip">104.36.66.80:40000</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1184.9 ms</strong></div><div><small>下载速度</small><strong>0.86 Mbps</strong></div><div><small>独立样本</small><strong>3 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=104.36.66.80&amp;port=40000">添加到 Telegram</a><a class="secondary" href="tg://socks?server=104.36.66.80&amp;port=40000">直接唤起</a><button type="button" class="copy" data-copy="104.36.66.80:40000">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.207.252.20:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1260.2 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.207.252.20&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.207.252.20&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.207.252.20:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">138.255.231.124:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1377.8 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=138.255.231.124&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=138.255.231.124&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="138.255.231.124:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">104.222.242.139:20204</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1404.3 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=104.222.242.139&amp;port=20204">添加到 Telegram</a><a class="secondary" href="tg://socks?server=104.222.242.139&amp;port=20204">直接唤起</a><button type="button" class="copy" data-copy="104.222.242.139:20204">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">104.222.242.132:20075</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1435.1 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=104.222.242.132&amp;port=20075">添加到 Telegram</a><a class="secondary" href="tg://socks?server=104.222.242.132&amp;port=20075">直接唤起</a><button type="button" class="copy" data-copy="104.222.242.132:20075">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">109.100.133.66:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1470.7 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=109.100.133.66&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=109.100.133.66&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="109.100.133.66:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.142.255.32:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1497.7 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.142.255.32&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.142.255.32&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.142.255.32:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">1.10.186.131:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1582.6 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=1.10.186.131&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=1.10.186.131&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="1.10.186.131:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.71.172.87:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1599.9 ms</strong></div><div><small>下载速度</small><strong>1.85 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.71.172.87&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.71.172.87&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="118.71.172.87:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">148.230.167.199:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1614.9 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=148.230.167.199&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=148.230.167.199&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="148.230.167.199:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">148.230.167.203:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1625.3 ms</strong></div><div><small>下载速度</small><strong>5.35 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=148.230.167.203&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=148.230.167.203&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="148.230.167.203:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.9.185.109:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1733.2 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.9.185.109&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.9.185.109&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.9.185.109:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.0.35.208:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1734.3 ms</strong></div><div><small>下载速度</small><strong>0.86 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.0.35.208&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.0.35.208&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.0.35.208:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">148.230.168.184:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>1793.4 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=148.230.168.184&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=148.230.168.184&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="148.230.168.184:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.223.120.93:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2040.6 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.223.120.93&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.223.120.93&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.223.120.93:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">129.222.104.24:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2104.0 ms</strong></div><div><small>下载速度</small><strong>1.21 Mbps</strong></div><div><small>独立样本</small><strong>3 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=129.222.104.24&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=129.222.104.24&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="129.222.104.24:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.158.96.10:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2214.3 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.158.96.10&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.158.96.10&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.158.96.10:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">129.222.104.137:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2252.4 ms</strong></div><div><small>下载速度</small><strong>0.8 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=129.222.104.137&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=129.222.104.137&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="129.222.104.137:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.103.146.149:7080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2397.5 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.103.146.149&amp;port=7080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.103.146.149&amp;port=7080">直接唤起</a><button type="button" class="copy" data-copy="103.103.146.149:7080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">130.255.94.32:5080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2408.6 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=130.255.94.32&amp;port=5080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=130.255.94.32&amp;port=5080">直接唤起</a><button type="button" class="copy" data-copy="130.255.94.32:5080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.101.233.73:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2493.9 ms</strong></div><div><small>下载速度</small><strong>1.4 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.101.233.73&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.101.233.73&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.101.233.73:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.71.172.208:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2504.7 ms</strong></div><div><small>下载速度</small><strong>1.34 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.71.172.208&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.71.172.208&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="118.71.172.208:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">124.120.108.240:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2521.1 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=124.120.108.240&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=124.120.108.240&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="124.120.108.240:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">148.230.146.98:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2549.8 ms</strong></div><div><small>下载速度</small><strong>1.26 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=148.230.146.98&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=148.230.146.98&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="148.230.146.98:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">128.199.37.92:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2594.8 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>3 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=128.199.37.92&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=128.199.37.92&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="128.199.37.92:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">124.41.204.50:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2692.7 ms</strong></div><div><small>下载速度</small><strong>1.21 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=124.41.204.50&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=124.41.204.50&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="124.41.204.50:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">142.190.95.154:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2704.2 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=142.190.95.154&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=142.190.95.154&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="142.190.95.154:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.0.36.82:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2710.2 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.0.36.82&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.0.36.82&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.0.36.82:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.0.37.90:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2779.2 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.0.37.90&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.0.37.90&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.0.37.90:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">130.94.43.234:11080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2888.9 ms</strong></div><div><small>下载速度</small><strong>0.59 Mbps</strong></div><div><small>独立样本</small><strong>3 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=130.94.43.234&amp;port=11080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=130.94.43.234&amp;port=11080">直接唤起</a><button type="button" class="copy" data-copy="130.94.43.234:11080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">139.100.1.94:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>2943.3 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=139.100.1.94&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=139.100.1.94&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="139.100.1.94:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">121.169.46.116:1090</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3122.7 ms</strong></div><div><small>下载速度</small><strong>1.07 Mbps</strong></div><div><small>独立样本</small><strong>3 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=121.169.46.116&amp;port=1090">添加到 Telegram</a><a class="secondary" href="tg://socks?server=121.169.46.116&amp;port=1090">直接唤起</a><button type="button" class="copy" data-copy="121.169.46.116:1090">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">128.201.229.215:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3253.8 ms</strong></div><div><small>下载速度</small><strong>1.78 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=128.201.229.215&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=128.201.229.215&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="128.201.229.215:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">104.222.245.104:20002</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3420.4 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=104.222.245.104&amp;port=20002">添加到 Telegram</a><a class="secondary" href="tg://socks?server=104.222.245.104&amp;port=20002">直接唤起</a><button type="button" class="copy" data-copy="104.222.245.104:20002">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.69.180.41:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3531.6 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.69.180.41&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.69.180.41&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="118.69.180.41:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.174.196.205:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3601.4 ms</strong></div><div><small>下载速度</small><strong>1.43 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.174.196.205&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.174.196.205&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="118.174.196.205:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">101.0.4.241:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3619.6 ms</strong></div><div><small>下载速度</small><strong>2.05 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=101.0.4.241&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=101.0.4.241&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="101.0.4.241:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">124.120.43.227:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3645.5 ms</strong></div><div><small>下载速度</small><strong>1.15 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=124.120.43.227&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=124.120.43.227&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="124.120.43.227:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.17.10.229:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3650.6 ms</strong></div><div><small>下载速度</small><strong>1.19 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.17.10.229&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.17.10.229&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.17.10.229:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">104.222.242.139:20155</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3655.4 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=104.222.242.139&amp;port=20155">添加到 Telegram</a><a class="secondary" href="tg://socks?server=104.222.242.139&amp;port=20155">直接唤起</a><button type="button" class="copy" data-copy="104.222.242.139:20155">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">122.54.37.2:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3682.8 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=122.54.37.2&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=122.54.37.2&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="122.54.37.2:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.174.255.77:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3713.1 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.174.255.77&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.174.255.77&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="118.174.255.77:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">119.148.7.10:22122</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3795.8 ms</strong></div><div><small>下载速度</small><strong>0.97 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=119.148.7.10&amp;port=22122">添加到 Telegram</a><a class="secondary" href="tg://socks?server=119.148.7.10&amp;port=22122">直接唤起</a><button type="button" class="copy" data-copy="119.148.7.10:22122">复制地址</button></div>
+          <small class="muted">检测节点：runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">138.252.253.3:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3817.4 ms</strong></div><div><small>下载速度</small><strong>1.19 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=138.252.253.3&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=138.252.253.3&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="138.252.253.3:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.157.23.220:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3828.5 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.157.23.220&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.157.23.220&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.157.23.220:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">129.222.104.120:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3866.0 ms</strong></div><div><small>下载速度</small><strong>0.54 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=129.222.104.120&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=129.222.104.120&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="129.222.104.120:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.0.11.6:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3889.3 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.0.11.6&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.0.11.6&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.0.11.6:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.193.255.99:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>3961.8 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.193.255.99&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.193.255.99&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.193.255.99:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">101.36.104.239:10808</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4140.2 ms</strong></div><div><small>下载速度</small><strong>0.09 Mbps</strong></div><div><small>独立样本</small><strong>3 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=101.36.104.239&amp;port=10808">添加到 Telegram</a><a class="secondary" href="tg://socks?server=101.36.104.239&amp;port=10808">直接唤起</a><button type="button" class="copy" data-copy="101.36.104.239:10808">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.179.155.202:9090</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4371.8 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.179.155.202&amp;port=9090">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.179.155.202&amp;port=9090">直接唤起</a><button type="button" class="copy" data-copy="118.179.155.202:9090">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.174.122.197:8199</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4449.8 ms</strong></div><div><small>下载速度</small><strong>0.76 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.174.122.197&amp;port=8199">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.174.122.197&amp;port=8199">直接唤起</a><button type="button" class="copy" data-copy="103.174.122.197:8199">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">144.168.111.216:20148</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4496.1 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=144.168.111.216&amp;port=20148">添加到 Telegram</a><a class="secondary" href="tg://socks?server=144.168.111.216&amp;port=20148">直接唤起</a><button type="button" class="copy" data-copy="144.168.111.216:20148">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.68.3.58:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4576.9 ms</strong></div><div><small>下载速度</small><strong>1.7 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.68.3.58&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.68.3.58&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="118.68.3.58:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.17.215.9:20021</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4759.8 ms</strong></div><div><small>下载速度</small><strong>1.19 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.17.215.9&amp;port=20021">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.17.215.9&amp;port=20021">直接唤起</a><button type="button" class="copy" data-copy="103.17.215.9:20021">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.216.49.147:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4839.2 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.216.49.147&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.216.49.147&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.216.49.147:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">113.53.91.21:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4916.6 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=113.53.91.21&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=113.53.91.21&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="113.53.91.21:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">115.74.200.4:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>4954.0 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=115.74.200.4&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=115.74.200.4&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="115.74.200.4:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">109.185.124.55:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>5135.6 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=109.185.124.55&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=109.185.124.55&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="109.185.124.55:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">1.53.40.240:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>5163.5 ms</strong></div><div><small>下载速度</small><strong>0.1 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=1.53.40.240&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=1.53.40.240&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="1.53.40.240:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">110.235.240.223:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>5552.2 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=110.235.240.223&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=110.235.240.223&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="110.235.240.223:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.0.42.122:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>5589.9 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.0.42.122&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.0.42.122&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.0.42.122:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">1.1.176.87:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>5605.4 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=1.1.176.87&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=1.1.176.87&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="1.1.176.87:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.136.106.133:1081</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6035.0 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.136.106.133&amp;port=1081">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.136.106.133&amp;port=1081">直接唤起</a><button type="button" class="copy" data-copy="103.136.106.133:1081">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">118.71.186.166:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6059.1 ms</strong></div><div><small>下载速度</small><strong>1.32 Mbps</strong></div><div><small>独立样本</small><strong>2 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=118.71.186.166&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=118.71.186.166&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="118.71.186.166:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a, runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">102.17.234.216:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6098.6 ms</strong></div><div><small>下载速度</small><strong>0.96 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=102.17.234.216&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=102.17.234.216&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="102.17.234.216:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">132.145.50.180:80</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6126.1 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=132.145.50.180&amp;port=80">添加到 Telegram</a><a class="secondary" href="tg://socks?server=132.145.50.180&amp;port=80">直接唤起</a><button type="button" class="copy" data-copy="132.145.50.180:80">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.39.49.101:1082</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6147.8 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.39.49.101&amp;port=1082">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.39.49.101&amp;port=1082">直接唤起</a><button type="button" class="copy" data-copy="103.39.49.101:1082">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.189.63.149:53053</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6161.9 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.189.63.149&amp;port=53053">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.189.63.149&amp;port=53053">直接唤起</a><button type="button" class="copy" data-copy="103.189.63.149:53053">复制地址</button></div>
+          <small class="muted">检测节点：runner-b</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.18.78.157:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6459.0 ms</strong></div><div><small>下载速度</small><strong>未测出</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.18.78.157&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.18.78.157&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.18.78.157:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">115.127.53.114:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6568.3 ms</strong></div><div><small>下载速度</small><strong>1.25 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=115.127.53.114&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=115.127.53.114&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="115.127.53.114:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-c</small>
+        </article>
+        <article class="card">
+          <div class="top"><div class="ip">103.136.107.70:1080</div><span class="rank">通过 TG TLS 检测</span></div>
+          <div class="stats"><div><small>延迟</small><strong>6723.1 ms</strong></div><div><small>下载速度</small><strong>1.42 Mbps</strong></div><div><small>独立样本</small><strong>1 次</strong></div></div>
+          <div class="actions"><a class="primary" href="https://t.me/socks?server=103.136.107.70&amp;port=1080">添加到 Telegram</a><a class="secondary" href="tg://socks?server=103.136.107.70&amp;port=1080">直接唤起</a><button type="button" class="copy" data-copy="103.136.107.70:1080">复制地址</button></div>
+          <small class="muted">检测节点：runner-a</small>
+        </article></section>
+<details><summary>安卓手动添加方法</summary><ol><li>打开 Telegram，进入“设置”→“数据和存储”→“代理设置”。</li><li>选择“添加代理”→“SOCKS5”。</li><li>填写上方卡片中的服务器 IP 和端口。</li><li>用户名和密码留空，保存后启用代理。</li></ol><p>若 Telegram 没有出现在链接打开选项中，请先安装/更新官方 Telegram，并检查安卓“默认打开链接”设置。</p></details>
+<footer>更新时间：2026-12-22 07:40:48 UTC<br>仅供连通性参考；节点可能随时失效。</footer>
+</main>
+<script>
+document.getElementById('filter').addEventListener('input',function(){const q=this.value.trim().toLowerCase();document.querySelectorAll('.card').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const value=b.dataset.copy;try{await navigator.clipboard.writeText(value);b.textContent='已复制';}catch(e){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();b.textContent='已复制';}setTimeout(()=>b.textContent='复制地址',1600);}));
+</script></body></html>
