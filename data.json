@@ -1,13 +1,13 @@
 {
-  "updated_at": 1798743795,
+  "updated_at": 1798763946,
   "candidate_count": 1500,
   "source_count": 5,
   "source_stats": {
-    "proxynest-api": 2,
+    "proxynest-api": 4,
     "proxmint-api": 100,
-    "hproxy-api": 376,
-    "proxyscrape-api": 203,
-    "proxyspace-list": 10058
+    "hproxy-api": 425,
+    "proxyscrape-api": 201,
+    "proxyspace-list": 10077
   },
   "sources": [
     "proxynest-api",
@@ -16,176 +16,16 @@
     "proxyscrape-api",
     "proxyspace-list"
   ],
-  "passed_count": 129,
+  "passed_count": 132,
   "probe_label": "github-runner",
   "test_method": "SOCKS5 handshake + Cloudflare HTTPS download speed test; no multi-runner or fixed speed threshold",
   "results": [
     {
-      "proxy": "57.128.249.250:9052",
+      "proxy": "159.203.61.169:1080",
       "ok": true,
-      "latency_ms": 717.1,
-      "speed_mbps": 3.84,
+      "latency_ms": 82.1,
+      "speed_mbps": 21.98,
       "bytes": 524288,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "139.59.1.14:1080",
-      "ok": true,
-      "latency_ms": 924.4,
-      "speed_mbps": 2.26,
-      "bytes": 524288,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "23.94.25.101:40001",
-      "ok": true,
-      "latency_ms": 1266.4,
-      "speed_mbps": 0.83,
-      "bytes": 524288,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "103.136.106.133:1081",
-      "ok": true,
-      "latency_ms": 3739.3,
-      "speed_mbps": 0.74,
-      "bytes": 524288,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "47.85.9.228:10800",
-      "ok": true,
-      "latency_ms": 169.9,
-      "speed_mbps": 0.44,
-      "bytes": 4707,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "47.85.13.198:1080",
-      "ok": true,
-      "latency_ms": 3631.5,
-      "speed_mbps": 0.42,
-      "bytes": 4708,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "138.68.60.8:1080",
-      "ok": true,
-      "latency_ms": 115.3,
-      "speed_mbps": 0.41,
-      "bytes": 4805,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "149.28.94.110:10808",
-      "ok": true,
-      "latency_ms": 113.0,
-      "speed_mbps": 0.4,
-      "bytes": 4721,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api"
-      ]
-    },
-    {
-      "proxy": "43.135.145.201:10808",
-      "ok": true,
-      "latency_ms": 114.9,
-      "speed_mbps": 0.36,
-      "bytes": 4680,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "38.209.123.147:1080",
-      "ok": true,
-      "latency_ms": 144.5,
-      "speed_mbps": 0.33,
-      "bytes": 4724,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyscrape-api"
-      ]
-    },
-    {
-      "proxy": "198.199.86.11:1080",
-      "ok": true,
-      "latency_ms": 216.7,
-      "speed_mbps": 0.27,
-      "bytes": 4815,
       "probes": [
         "github-runner"
       ],
@@ -199,9 +39,9 @@
     {
       "proxy": "209.97.150.167:1080",
       "ok": true,
-      "latency_ms": 233.4,
-      "speed_mbps": 0.25,
-      "bytes": 4815,
+      "latency_ms": 102.5,
+      "speed_mbps": 13.76,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -213,11 +53,11 @@
       ]
     },
     {
-      "proxy": "159.203.61.169:1080",
+      "proxy": "198.199.86.11:1080",
       "ok": true,
-      "latency_ms": 254.2,
-      "speed_mbps": 0.23,
-      "bytes": 4815,
+      "latency_ms": 134.0,
+      "speed_mbps": 10.44,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -229,108 +69,11 @@
       ]
     },
     {
-      "proxy": "148.230.242.66:1080",
+      "proxy": "138.68.60.8:1080",
       "ok": true,
-      "latency_ms": 265.7,
-      "speed_mbps": 0.23,
-      "bytes": 4730,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "148.230.167.199:1080",
-      "ok": true,
-      "latency_ms": 910.9,
-      "speed_mbps": 0.2,
-      "bytes": 4730,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "148.230.175.77:1080",
-      "ok": true,
-      "latency_ms": 1328.8,
-      "speed_mbps": 0.2,
-      "bytes": 4730,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "148.230.168.184:1080",
-      "ok": true,
-      "latency_ms": 548.9,
-      "speed_mbps": 0.16,
-      "bytes": 4733,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "37.49.224.19:1080",
-      "ok": true,
-      "latency_ms": 1542.9,
-      "speed_mbps": 0.16,
-      "bytes": 4715,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "201.182.226.190:1080",
-      "ok": true,
-      "latency_ms": 1514.3,
-      "speed_mbps": 0.15,
-      "bytes": 4732,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "139.162.78.109:1080",
-      "ok": true,
-      "latency_ms": 495.4,
-      "speed_mbps": 0.14,
-      "bytes": 4793,
+      "latency_ms": 205.0,
+      "speed_mbps": 10.37,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -342,28 +85,41 @@
       ]
     },
     {
-      "proxy": "181.129.163.133:1080",
+      "proxy": "107.174.159.108:10801",
       "ok": true,
-      "latency_ms": 2565.4,
-      "speed_mbps": 0.14,
-      "bytes": 4732,
+      "latency_ms": 1279.6,
+      "speed_mbps": 9.79,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
-        "proxmint-api",
-        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "181.129.93.14:1080",
+      "proxy": "38.246.232.45:1080",
       "ok": true,
-      "latency_ms": 2566.2,
-      "speed_mbps": 0.14,
-      "bytes": 4718,
+      "latency_ms": 220.2,
+      "speed_mbps": 9.09,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api"
+      ]
+    },
+    {
+      "proxy": "70.190.151.206:1080",
+      "ok": true,
+      "latency_ms": 3606.0,
+      "speed_mbps": 7.75,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -377,9 +133,9 @@
     {
       "proxy": "134.209.29.120:1080",
       "ok": true,
-      "latency_ms": 496.9,
-      "speed_mbps": 0.13,
-      "bytes": 4798,
+      "latency_ms": 389.8,
+      "speed_mbps": 5.16,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -387,83 +143,15 @@
       "telegram_reachable": false,
       "sources": [
         "hproxy-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "181.129.64.178:1080",
-      "ok": true,
-      "latency_ms": 703.3,
-      "speed_mbps": 0.13,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "166.108.136.193:1080",
-      "ok": true,
-      "latency_ms": 2742.0,
-      "speed_mbps": 0.13,
-      "bytes": 4732,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "128.199.37.92:1080",
-      "ok": true,
-      "latency_ms": 6677.6,
-      "speed_mbps": 0.13,
-      "bytes": 4722,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "101.36.104.239:10808",
-      "ok": true,
-      "latency_ms": 548.5,
-      "speed_mbps": 0.12,
-      "bytes": 4724,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "hproxy-api",
-        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
       "proxy": "161.35.70.249:1080",
       "ok": true,
-      "latency_ms": 563.8,
-      "speed_mbps": 0.12,
-      "bytes": 4802,
+      "latency_ms": 475.4,
+      "speed_mbps": 4.88,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -472,16 +160,15 @@
       "sources": [
         "proxynest-api",
         "hproxy-api",
-        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "101.36.104.46:10808",
+      "proxy": "157.90.113.23:9052",
       "ok": true,
-      "latency_ms": 567.2,
-      "speed_mbps": 0.12,
-      "bytes": 4720,
+      "latency_ms": 672.8,
+      "speed_mbps": 4.81,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -491,324 +178,15 @@
         "proxmint-api",
         "hproxy-api",
         "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "94.244.53.149:1080",
-      "ok": true,
-      "latency_ms": 647.6,
-      "speed_mbps": 0.12,
-      "bytes": 4724,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "194.44.104.147:1080",
-      "ok": true,
-      "latency_ms": 3747.8,
-      "speed_mbps": 0.12,
-      "bytes": 4721,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "176.9.107.170:1081",
-      "ok": true,
-      "latency_ms": 603.1,
-      "speed_mbps": 0.11,
-      "bytes": 4717,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "91.107.179.68:10809",
-      "ok": true,
-      "latency_ms": 698.2,
-      "speed_mbps": 0.11,
-      "bytes": 4680,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "176.122.106.90:1080",
-      "ok": true,
-      "latency_ms": 1682.2,
-      "speed_mbps": 0.11,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "5.255.97.22:1080",
-      "ok": true,
-      "latency_ms": 2388.7,
-      "speed_mbps": 0.11,
-      "bytes": 4713,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "185.199.85.91:1080",
-      "ok": true,
-      "latency_ms": 2672.6,
-      "speed_mbps": 0.11,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "94.141.178.82:1088",
-      "ok": true,
-      "latency_ms": 3919.0,
-      "speed_mbps": 0.11,
-      "bytes": 4719,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "45.61.188.134:44499",
-      "ok": true,
-      "latency_ms": 503.2,
-      "speed_mbps": 0.1,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "123.58.219.171:10808",
-      "ok": true,
-      "latency_ms": 659.4,
-      "speed_mbps": 0.1,
-      "bytes": 4727,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "109.185.124.55:1080",
-      "ok": true,
-      "latency_ms": 735.9,
-      "speed_mbps": 0.1,
-      "bytes": 4734,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "188.132.222.246:1080",
-      "ok": true,
-      "latency_ms": 776.5,
-      "speed_mbps": 0.1,
-      "bytes": 4713,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "103.239.201.50:58765",
-      "ok": true,
-      "latency_ms": 1751.7,
-      "speed_mbps": 0.1,
-      "bytes": 4734,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "89.135.23.198:1080",
-      "ok": true,
-      "latency_ms": 1760.2,
-      "speed_mbps": 0.1,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "57.128.231.218:1009",
-      "ok": true,
-      "latency_ms": 2131.4,
-      "speed_mbps": 0.1,
-      "bytes": 4733,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "139.100.1.94:1080",
-      "ok": true,
-      "latency_ms": 2672.6,
-      "speed_mbps": 0.1,
-      "bytes": 4714,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "103.25.208.172:2021",
-      "ok": true,
-      "latency_ms": 2872.1,
-      "speed_mbps": 0.1,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "103.157.78.22:8199",
-      "ok": true,
-      "latency_ms": 3120.3,
-      "speed_mbps": 0.1,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "94.45.85.252:1080",
-      "ok": true,
-      "latency_ms": 3162.3,
-      "speed_mbps": 0.1,
-      "bytes": 4714,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "hproxy-api",
         "proxyspace-list"
       ]
     },
     {
       "proxy": "57.128.231.218:1007",
       "ok": true,
-      "latency_ms": 3388.3,
-      "speed_mbps": 0.1,
-      "bytes": 4733,
+      "latency_ms": 1823.1,
+      "speed_mbps": 4.55,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -817,15 +195,50 @@
       "sources": [
         "proxmint-api",
         "hproxy-api",
+        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "121.169.46.116:1090",
+      "proxy": "195.13.182.211:8080",
       "ok": true,
-      "latency_ms": 3526.2,
-      "speed_mbps": 0.1,
-      "bytes": 4722,
+      "latency_ms": 4827.6,
+      "speed_mbps": 4.55,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "57.128.231.218:1006",
+      "ok": true,
+      "latency_ms": 3487.9,
+      "speed_mbps": 4.52,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "57.128.231.218:1009",
+      "ok": true,
+      "latency_ms": 3575.6,
+      "speed_mbps": 4.52,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -841,60 +254,9 @@
     {
       "proxy": "57.128.231.218:1005",
       "ok": true,
-      "latency_ms": 5447.5,
-      "speed_mbps": 0.1,
-      "bytes": 4730,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "176.102.192.211:1080",
-      "ok": true,
-      "latency_ms": 731.0,
-      "speed_mbps": 0.09,
-      "bytes": 4729,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxmint-api",
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "128.199.202.122:1080",
-      "ok": true,
-      "latency_ms": 740.4,
-      "speed_mbps": 0.09,
-      "bytes": 4796,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxynest-api",
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "123.25.5.102:1080",
-      "ok": true,
-      "latency_ms": 1987.2,
-      "speed_mbps": 0.09,
-      "bytes": 4716,
+      "latency_ms": 2730.4,
+      "speed_mbps": 4.42,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -902,31 +264,15 @@
       "telegram_reachable": false,
       "sources": [
         "hproxy-api",
-        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "103.158.96.35:1080",
+      "proxy": "46.232.249.209:40001",
       "ok": true,
-      "latency_ms": 2053.7,
-      "speed_mbps": 0.09,
-      "bytes": 4722,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "103.236.190.197:1080",
-      "ok": true,
-      "latency_ms": 2489.7,
-      "speed_mbps": 0.09,
-      "bytes": 4732,
+      "latency_ms": 1586.8,
+      "speed_mbps": 4.36,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -938,26 +284,11 @@
       ]
     },
     {
-      "proxy": "103.25.209.202:2021",
+      "proxy": "57.128.231.218:1008",
       "ok": true,
-      "latency_ms": 2900.3,
-      "speed_mbps": 0.09,
-      "bytes": 4724,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "57.128.231.218:1006",
-      "ok": true,
-      "latency_ms": 3572.4,
-      "speed_mbps": 0.09,
-      "bytes": 4726,
+      "latency_ms": 3160.2,
+      "speed_mbps": 4.17,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -971,11 +302,109 @@
       ]
     },
     {
-      "proxy": "200.115.70.140:1080",
+      "proxy": "195.95.151.12:1080",
       "ok": true,
-      "latency_ms": 4091.4,
-      "speed_mbps": 0.09,
-      "bytes": 4722,
+      "latency_ms": 1641.2,
+      "speed_mbps": 4.11,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "176.9.107.170:1081",
+      "ok": true,
+      "latency_ms": 508.6,
+      "speed_mbps": 4.04,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "57.128.249.250:9052",
+      "ok": true,
+      "latency_ms": 670.8,
+      "speed_mbps": 3.84,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "85.117.248.36:1080",
+      "ok": true,
+      "latency_ms": 536.6,
+      "speed_mbps": 3.73,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "5.78.181.0:9052",
+      "ok": true,
+      "latency_ms": 835.7,
+      "speed_mbps": 3.73,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "95.3.66.230:1080",
+      "ok": true,
+      "latency_ms": 683.8,
+      "speed_mbps": 3.69,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "188.132.222.246:1080",
+      "ok": true,
+      "latency_ms": 3724.6,
+      "speed_mbps": 3.69,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -987,59 +416,61 @@
       ]
     },
     {
-      "proxy": "89.134.180.27:1080",
+      "proxy": "128.199.37.92:1080",
       "ok": true,
-      "latency_ms": 766.6,
-      "speed_mbps": 0.08,
-      "bytes": 4722,
+      "latency_ms": 436.8,
+      "speed_mbps": 3.65,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
+        "proxmint-api",
         "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "37.208.45.30:1080",
+      "proxy": "31.97.17.41:40000",
       "ok": true,
-      "latency_ms": 824.7,
-      "speed_mbps": 0.08,
-      "bytes": 4719,
+      "latency_ms": 1786.1,
+      "speed_mbps": 3.63,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
-        "proxyscrape-api",
+        "proxmint-api",
+        "hproxy-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "113.176.118.150:1080",
+      "proxy": "139.162.78.109:1080",
       "ok": true,
-      "latency_ms": 832.2,
-      "speed_mbps": 0.08,
-      "bytes": 4733,
+      "latency_ms": 578.3,
+      "speed_mbps": 3.51,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
-        "proxyscrape-api",
+        "hproxy-api",
         "proxyspace-list"
       ]
     },
     {
       "proxy": "37.18.73.60:5566",
       "ok": true,
-      "latency_ms": 878.6,
-      "speed_mbps": 0.08,
-      "bytes": 4666,
+      "latency_ms": 811.5,
+      "speed_mbps": 3.41,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1047,47 +478,50 @@
       "telegram_reachable": false,
       "sources": [
         "proxmint-api",
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "183.82.122.219:1080",
-      "ok": true,
-      "latency_ms": 913.8,
-      "speed_mbps": 0.08,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
         "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "103.144.174.124:1080",
+      "proxy": "177.253.195.147:1080",
       "ok": true,
-      "latency_ms": 1957.7,
-      "speed_mbps": 0.08,
-      "bytes": 4732,
+      "latency_ms": 3640.6,
+      "speed_mbps": 3.31,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
+        "proxmint-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "149.104.24.86:40001",
+      "ok": true,
+      "latency_ms": 744.1,
+      "speed_mbps": 3.25,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
       "proxy": "78.29.50.65:1080",
       "ok": true,
-      "latency_ms": 2044.9,
-      "speed_mbps": 0.08,
-      "bytes": 4714,
+      "latency_ms": 766.5,
+      "speed_mbps": 3.16,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1095,16 +529,125 @@
       "telegram_reachable": false,
       "sources": [
         "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "200.125.44.242:1080",
+      "ok": true,
+      "latency_ms": 3891.8,
+      "speed_mbps": 3.07,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
         "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "103.115.20.99:8199",
+      "proxy": "5.189.160.163:9100",
       "ok": true,
-      "latency_ms": 2063.4,
-      "speed_mbps": 0.08,
-      "bytes": 4724,
+      "latency_ms": 2656.7,
+      "speed_mbps": 3.05,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "156.238.237.121:1080",
+      "ok": true,
+      "latency_ms": 5324.6,
+      "speed_mbps": 2.84,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "89.230.243.11:1080",
+      "ok": true,
+      "latency_ms": 3657.9,
+      "speed_mbps": 2.77,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "139.59.1.14:1080",
+      "ok": true,
+      "latency_ms": 847.8,
+      "speed_mbps": 2.74,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "102.207.252.20:1080",
+      "ok": true,
+      "latency_ms": 1221.5,
+      "speed_mbps": 2.71,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.157.78.22:8199",
+      "ok": true,
+      "latency_ms": 4246.2,
+      "speed_mbps": 2.67,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "187.251.135.142:1080",
+      "ok": true,
+      "latency_ms": 1406.6,
+      "speed_mbps": 2.63,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1116,11 +659,11 @@
       ]
     },
     {
-      "proxy": "180.148.4.168:1080",
+      "proxy": "89.135.23.198:1080",
       "ok": true,
-      "latency_ms": 2891.0,
-      "speed_mbps": 0.08,
-      "bytes": 4717,
+      "latency_ms": 1648.0,
+      "speed_mbps": 2.6,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1132,57 +675,11 @@
       ]
     },
     {
-      "proxy": "103.174.122.197:8199",
+      "proxy": "46.174.120.163:8090",
       "ok": true,
-      "latency_ms": 2907.8,
-      "speed_mbps": 0.08,
-      "bytes": 4733,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "102.38.6.149:1080",
-      "ok": true,
-      "latency_ms": 2921.4,
-      "speed_mbps": 0.08,
-      "bytes": 4716,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "213.27.29.153:51000",
-      "ok": true,
-      "latency_ms": 3937.9,
-      "speed_mbps": 0.08,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "119.148.7.10:22122",
-      "ok": true,
-      "latency_ms": 965.5,
-      "speed_mbps": 0.07,
-      "bytes": 4715,
+      "latency_ms": 562.5,
+      "speed_mbps": 2.57,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1190,16 +687,15 @@
       "telegram_reachable": false,
       "sources": [
         "proxmint-api",
-        "hproxy-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "103.245.109.226:1080",
+      "proxy": "178.253.103.255:1080",
       "ok": true,
-      "latency_ms": 1019.1,
-      "speed_mbps": 0.07,
-      "bytes": 4723,
+      "latency_ms": 1885.0,
+      "speed_mbps": 2.53,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1207,15 +703,16 @@
       "telegram_reachable": false,
       "sources": [
         "hproxy-api",
+        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "103.148.44.169:1080",
+      "proxy": "103.174.126.22:1080",
       "ok": true,
-      "latency_ms": 1066.0,
-      "speed_mbps": 0.07,
-      "bytes": 4723,
+      "latency_ms": 1033.7,
+      "speed_mbps": 2.49,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1227,11 +724,11 @@
       ]
     },
     {
-      "proxy": "5.200.77.186:1080",
+      "proxy": "91.237.241.106:1080",
       "ok": true,
-      "latency_ms": 1399.7,
-      "speed_mbps": 0.07,
-      "bytes": 4720,
+      "latency_ms": 1592.3,
+      "speed_mbps": 2.47,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1243,26 +740,27 @@
       ]
     },
     {
-      "proxy": "102.220.91.62:1081",
+      "proxy": "213.231.6.18:1080",
       "ok": true,
-      "latency_ms": 1636.1,
-      "speed_mbps": 0.07,
-      "bytes": 4714,
+      "latency_ms": 2693.2,
+      "speed_mbps": 2.47,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
+        "proxmint-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "152.70.237.238:3128",
+      "proxy": "185.218.203.69:1080",
       "ok": true,
-      "latency_ms": 1833.3,
-      "speed_mbps": 0.07,
-      "bytes": 4741,
+      "latency_ms": 3640.9,
+      "speed_mbps": 2.47,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1270,46 +768,30 @@
       "telegram_reachable": false,
       "sources": [
         "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "94.183.150.152:1080",
-      "ok": true,
-      "latency_ms": 1976.2,
-      "speed_mbps": 0.07,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "103.136.107.70:1080",
-      "ok": true,
-      "latency_ms": 3025.7,
-      "speed_mbps": 0.07,
-      "bytes": 4724,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
         "proxyspace-list"
       ]
     },
     {
       "proxy": "103.138.145.150:1999",
       "ok": true,
-      "latency_ms": 3126.3,
-      "speed_mbps": 0.07,
-      "bytes": 4733,
+      "latency_ms": 1990.4,
+      "speed_mbps": 2.46,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "197.211.1.66:1080",
+      "ok": true,
+      "latency_ms": 4189.3,
+      "speed_mbps": 2.42,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1321,11 +803,11 @@
       ]
     },
     {
-      "proxy": "43.225.72.66:1080",
+      "proxy": "113.161.185.238:1080",
       "ok": true,
-      "latency_ms": 3190.4,
-      "speed_mbps": 0.07,
-      "bytes": 4719,
+      "latency_ms": 4528.0,
+      "speed_mbps": 2.4,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1337,26 +819,27 @@
       ]
     },
     {
-      "proxy": "102.211.125.232:1080",
+      "proxy": "109.100.133.66:1080",
       "ok": true,
-      "latency_ms": 3199.3,
-      "speed_mbps": 0.07,
-      "bytes": 4732,
+      "latency_ms": 1723.6,
+      "speed_mbps": 2.35,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
+        "proxmint-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "103.17.215.9:20021",
+      "proxy": "82.207.9.122:1080",
       "ok": true,
-      "latency_ms": 3587.1,
-      "speed_mbps": 0.07,
-      "bytes": 4719,
+      "latency_ms": 4135.3,
+      "speed_mbps": 2.35,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1368,27 +851,42 @@
       ]
     },
     {
-      "proxy": "84.253.122.42:1080",
+      "proxy": "177.68.149.141:1080",
       "ok": true,
-      "latency_ms": 4072.3,
-      "speed_mbps": 0.07,
-      "bytes": 4722,
+      "latency_ms": 3706.6,
+      "speed_mbps": 2.34,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
-        "proxmint-api",
+        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "101.53.238.37:1080",
+      "proxy": "114.55.168.172:1080",
       "ok": true,
-      "latency_ms": 4393.7,
-      "speed_mbps": 0.07,
-      "bytes": 4720,
+      "latency_ms": 1277.5,
+      "speed_mbps": 2.3,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api"
+      ]
+    },
+    {
+      "proxy": "139.100.18.39:1080",
+      "ok": true,
+      "latency_ms": 2707.7,
+      "speed_mbps": 2.3,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1401,11 +899,11 @@
       ]
     },
     {
-      "proxy": "102.218.47.62:1080",
+      "proxy": "183.106.215.208:1080",
       "ok": true,
-      "latency_ms": 4473.5,
-      "speed_mbps": 0.07,
-      "bytes": 4723,
+      "latency_ms": 4471.6,
+      "speed_mbps": 2.29,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1418,11 +916,11 @@
       ]
     },
     {
-      "proxy": "103.62.95.44:1080",
+      "proxy": "102.0.35.208:1080",
       "ok": true,
-      "latency_ms": 4834.9,
-      "speed_mbps": 0.07,
-      "bytes": 4717,
+      "latency_ms": 3111.9,
+      "speed_mbps": 2.27,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1430,90 +928,45 @@
       "telegram_reachable": false,
       "sources": [
         "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "103.161.151.242:1080",
-      "ok": true,
-      "latency_ms": 5391.7,
-      "speed_mbps": 0.07,
-      "bytes": 4730,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "1.10.186.131:1080",
-      "ok": true,
-      "latency_ms": 860.6,
-      "speed_mbps": 0.06,
-      "bytes": 4717,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "102.207.93.111:1080",
-      "ok": true,
-      "latency_ms": 1110.2,
-      "speed_mbps": 0.06,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "47.103.30.64:1080",
-      "ok": true,
-      "latency_ms": 1143.2,
-      "speed_mbps": 0.06,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api"
-      ]
-    },
-    {
-      "proxy": "114.55.168.172:1080",
-      "ok": true,
-      "latency_ms": 1181.1,
-      "speed_mbps": 0.06,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api"
       ]
     },
     {
       "proxy": "39.106.165.196:1080",
       "ok": true,
-      "latency_ms": 1282.4,
-      "speed_mbps": 0.06,
-      "bytes": 4722,
+      "latency_ms": 1267.7,
+      "speed_mbps": 2.26,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.76.137.54:1080",
+      "ok": true,
+      "latency_ms": 1333.2,
+      "speed_mbps": 2.24,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "110.34.1.148:1080",
+      "ok": true,
+      "latency_ms": 2155.1,
+      "speed_mbps": 2.18,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1527,9 +980,39 @@
     {
       "proxy": "39.106.170.168:1080",
       "ok": true,
-      "latency_ms": 1337.5,
-      "speed_mbps": 0.06,
-      "bytes": 4723,
+      "latency_ms": 1351.0,
+      "speed_mbps": 2.13,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api"
+      ]
+    },
+    {
+      "proxy": "103.179.172.167:18888",
+      "ok": true,
+      "latency_ms": 6205.9,
+      "speed_mbps": 2.11,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "187.60.35.250:1080",
+      "ok": true,
+      "latency_ms": 762.1,
+      "speed_mbps": 2.1,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1541,11 +1024,201 @@
       ]
     },
     {
-      "proxy": "82.180.146.251:10800",
+      "proxy": "103.141.174.38:1080",
       "ok": true,
-      "latency_ms": 1419.7,
-      "speed_mbps": 0.06,
-      "bytes": 4726,
+      "latency_ms": 3069.7,
+      "speed_mbps": 2.06,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "202.69.63.102:1080",
+      "ok": true,
+      "latency_ms": 3459.1,
+      "speed_mbps": 2.01,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "213.231.47.254:1080",
+      "ok": true,
+      "latency_ms": 720.5,
+      "speed_mbps": 2.0,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.239.201.50:58765",
+      "ok": true,
+      "latency_ms": 3176.1,
+      "speed_mbps": 1.97,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "102.0.36.204:1080",
+      "ok": true,
+      "latency_ms": 3115.5,
+      "speed_mbps": 1.96,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "46.214.152.30:1080",
+      "ok": true,
+      "latency_ms": 1797.7,
+      "speed_mbps": 1.87,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "5.255.97.22:1080",
+      "ok": true,
+      "latency_ms": 674.8,
+      "speed_mbps": 1.84,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "1.10.186.131:1080",
+      "ok": true,
+      "latency_ms": 3038.7,
+      "speed_mbps": 1.74,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "124.41.225.6:1080",
+      "ok": true,
+      "latency_ms": 3549.7,
+      "speed_mbps": 1.74,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "119.46.180.250:1080",
+      "ok": true,
+      "latency_ms": 995.7,
+      "speed_mbps": 1.71,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.155.185.26:1088",
+      "ok": true,
+      "latency_ms": 4081.4,
+      "speed_mbps": 1.7,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "113.176.118.150:1080",
+      "ok": true,
+      "latency_ms": 2993.2,
+      "speed_mbps": 1.69,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "5.255.109.35:1080",
+      "ok": true,
+      "latency_ms": 1485.8,
+      "speed_mbps": 1.65,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1559,28 +1232,122 @@
       ]
     },
     {
-      "proxy": "102.220.91.62:1080",
+      "proxy": "122.179.153.215:1080",
       "ok": true,
-      "latency_ms": 1828.1,
-      "speed_mbps": 0.06,
-      "bytes": 4720,
+      "latency_ms": 930.4,
+      "speed_mbps": 1.64,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
-        "proxmint-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "154.57.212.92:1080",
+      "ok": true,
+      "latency_ms": 2611.7,
+      "speed_mbps": 1.64,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "113.160.188.21:1080",
+      "ok": true,
+      "latency_ms": 4234.1,
+      "speed_mbps": 1.63,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
         "hproxy-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "149.40.242.118:1080",
+      "proxy": "203.189.151.98:1080",
       "ok": true,
-      "latency_ms": 2189.6,
-      "speed_mbps": 0.06,
-      "bytes": 4720,
+      "latency_ms": 3075.3,
+      "speed_mbps": 1.59,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.151.75.21:2025",
+      "ok": true,
+      "latency_ms": 3181.5,
+      "speed_mbps": 1.55,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "94.41.65.231:1080",
+      "ok": true,
+      "latency_ms": 4105.8,
+      "speed_mbps": 1.53,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "187.251.233.237:1080",
+      "ok": true,
+      "latency_ms": 617.0,
+      "speed_mbps": 1.49,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.197.241.209:1080",
+      "ok": true,
+      "latency_ms": 3021.8,
+      "speed_mbps": 1.46,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1592,11 +1359,28 @@
       ]
     },
     {
-      "proxy": "110.38.233.122:1080",
+      "proxy": "175.100.74.26:1080",
       "ok": true,
-      "latency_ms": 3222.4,
-      "speed_mbps": 0.06,
-      "bytes": 4723,
+      "latency_ms": 3070.1,
+      "speed_mbps": 1.45,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "183.81.76.239:1080",
+      "ok": true,
+      "latency_ms": 2022.2,
+      "speed_mbps": 1.42,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1608,26 +1392,11 @@
       ]
     },
     {
-      "proxy": "103.4.95.90:1080",
+      "proxy": "103.131.60.183:1080",
       "ok": true,
-      "latency_ms": 4034.3,
-      "speed_mbps": 0.06,
-      "bytes": 4718,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "102.16.241.254:1080",
-      "ok": true,
-      "latency_ms": 4389.8,
-      "speed_mbps": 0.06,
-      "bytes": 4723,
+      "latency_ms": 2123.0,
+      "speed_mbps": 1.41,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1640,9 +1409,9 @@
     {
       "proxy": "129.222.104.28:1080",
       "ok": true,
-      "latency_ms": 4602.3,
-      "speed_mbps": 0.06,
-      "bytes": 4723,
+      "latency_ms": 3138.5,
+      "speed_mbps": 1.41,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1650,16 +1419,15 @@
       "telegram_reachable": false,
       "sources": [
         "hproxy-api",
-        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "57.128.231.218:1008",
+      "proxy": "103.101.233.73:1080",
       "ok": true,
-      "latency_ms": 4674.4,
-      "speed_mbps": 0.06,
-      "bytes": 4716,
+      "latency_ms": 3420.7,
+      "speed_mbps": 1.41,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1667,17 +1435,15 @@
       "telegram_reachable": false,
       "sources": [
         "proxmint-api",
-        "hproxy-api",
-        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "213.109.69.84:1080",
+      "proxy": "194.182.187.78:1080",
       "ok": true,
-      "latency_ms": 5767.3,
-      "speed_mbps": 0.06,
-      "bytes": 4720,
+      "latency_ms": 2483.8,
+      "speed_mbps": 1.34,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1689,11 +1455,11 @@
       ]
     },
     {
-      "proxy": "187.87.196.70:1080",
+      "proxy": "102.36.127.231:1080",
       "ok": true,
-      "latency_ms": 955.2,
-      "speed_mbps": 0.05,
-      "bytes": 4722,
+      "latency_ms": 3064.9,
+      "speed_mbps": 1.27,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1705,11 +1471,43 @@
       ]
     },
     {
-      "proxy": "111.119.162.248:10987",
+      "proxy": "124.107.5.180:1080",
       "ok": true,
-      "latency_ms": 2067.1,
-      "speed_mbps": 0.05,
-      "bytes": 4842,
+      "latency_ms": 1044.3,
+      "speed_mbps": 1.22,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "118.174.196.205:1080",
+      "ok": true,
+      "latency_ms": 4131.8,
+      "speed_mbps": 1.22,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "14.98.96.250:1080",
+      "ok": true,
+      "latency_ms": 1289.6,
+      "speed_mbps": 1.21,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1720,11 +1518,11 @@
       ]
     },
     {
-      "proxy": "47.247.129.138:1080",
+      "proxy": "124.41.240.190:1080",
       "ok": true,
-      "latency_ms": 4240.1,
-      "speed_mbps": 0.05,
-      "bytes": 4723,
+      "latency_ms": 1102.0,
+      "speed_mbps": 1.19,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1736,27 +1534,30 @@
       ]
     },
     {
-      "proxy": "31.169.30.214:1080",
+      "proxy": "149.28.94.110:10808",
       "ok": true,
-      "latency_ms": 4521.7,
-      "speed_mbps": 0.05,
-      "bytes": 4720,
+      "latency_ms": 3194.7,
+      "speed_mbps": 1.13,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
+        "proxynest-api",
+        "proxmint-api",
         "hproxy-api",
+        "proxyscrape-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "82.152.132.17:40000",
+      "proxy": "47.247.44.146:1080",
       "ok": true,
-      "latency_ms": 1048.6,
-      "speed_mbps": 0.04,
-      "bytes": 4680,
+      "latency_ms": 4430.4,
+      "speed_mbps": 1.13,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1768,92 +1569,27 @@
       ]
     },
     {
-      "proxy": "111.119.162.248:10973",
+      "proxy": "110.173.190.153:1080",
       "ok": true,
-      "latency_ms": 1409.2,
-      "speed_mbps": 0.04,
-      "bytes": 4723,
+      "latency_ms": 3033.8,
+      "speed_mbps": 1.11,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
-        "hproxy-api",
-        "proxyscrape-api",
+        "proxmint-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "171.103.244.122:1080",
+      "proxy": "194.176.97.161:1080",
       "ok": true,
-      "latency_ms": 1641.5,
-      "speed_mbps": 0.04,
-      "bytes": 4732,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "129.222.104.24:1080",
-      "ok": true,
-      "latency_ms": 3458.7,
-      "speed_mbps": 0.04,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "111.119.162.248:10921",
-      "ok": true,
-      "latency_ms": 3805.0,
-      "speed_mbps": 0.04,
-      "bytes": 4718,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "113.161.185.238:1080",
-      "ok": true,
-      "latency_ms": 4471.4,
-      "speed_mbps": 0.04,
-      "bytes": 4730,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "111.119.162.248:10900",
-      "ok": true,
-      "latency_ms": 6370.6,
-      "speed_mbps": 0.04,
-      "bytes": 4717,
+      "latency_ms": 1874.1,
+      "speed_mbps": 1.05,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1866,27 +1602,11 @@
       ]
     },
     {
-      "proxy": "177.253.115.250:1080",
+      "proxy": "102.207.93.111:1080",
       "ok": true,
-      "latency_ms": 534.8,
-      "speed_mbps": 0.03,
-      "bytes": 4733,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "183.106.215.208:1080",
-      "ok": true,
-      "latency_ms": 814.9,
-      "speed_mbps": 0.03,
-      "bytes": 4721,
+      "latency_ms": 2124.0,
+      "speed_mbps": 1.05,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1898,11 +1618,189 @@
       ]
     },
     {
-      "proxy": "43.162.113.87:2080",
+      "proxy": "47.85.9.228:10800",
       "ok": true,
-      "latency_ms": 1116.5,
-      "speed_mbps": 0.03,
-      "bytes": 4722,
+      "latency_ms": 2656.8,
+      "speed_mbps": 1.05,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "102.17.217.254:1080",
+      "ok": true,
+      "latency_ms": 2183.4,
+      "speed_mbps": 0.97,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.148.44.169:1080",
+      "ok": true,
+      "latency_ms": 4528.7,
+      "speed_mbps": 0.94,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "47.247.129.218:1080",
+      "ok": true,
+      "latency_ms": 2253.1,
+      "speed_mbps": 0.93,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "115.127.69.169:12332",
+      "ok": true,
+      "latency_ms": 2227.6,
+      "speed_mbps": 0.87,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.115.20.99:8199",
+      "ok": true,
+      "latency_ms": 3994.8,
+      "speed_mbps": 0.86,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "180.125.38.236:8989",
+      "ok": true,
+      "latency_ms": 1727.3,
+      "speed_mbps": 0.81,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api"
+      ]
+    },
+    {
+      "proxy": "92.62.73.8:1080",
+      "ok": true,
+      "latency_ms": 3461.7,
+      "speed_mbps": 0.75,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "122.187.52.182:1080",
+      "ok": true,
+      "latency_ms": 1368.8,
+      "speed_mbps": 0.72,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "213.87.10.138:10808",
+      "ok": true,
+      "latency_ms": 6817.1,
+      "speed_mbps": 0.65,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "177.21.4.239:1080",
+      "ok": true,
+      "latency_ms": 3969.7,
+      "speed_mbps": 0.62,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "45.61.188.134:44499",
+      "ok": true,
+      "latency_ms": 595.7,
+      "speed_mbps": 0.6,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1915,11 +1813,28 @@
       ]
     },
     {
-      "proxy": "47.247.131.98:1080",
+      "proxy": "111.119.162.248:10953",
       "ok": true,
-      "latency_ms": 1208.2,
-      "speed_mbps": 0.03,
-      "bytes": 4722,
+      "latency_ms": 3726.4,
+      "speed_mbps": 0.56,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "185.199.97.65:1080",
+      "ok": true,
+      "latency_ms": 2817.9,
+      "speed_mbps": 0.52,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1931,11 +1846,203 @@
       ]
     },
     {
-      "proxy": "111.119.162.248:10922",
+      "proxy": "111.119.162.248:10906",
       "ok": true,
-      "latency_ms": 1418.1,
-      "speed_mbps": 0.03,
-      "bytes": 4724,
+      "latency_ms": 3986.1,
+      "speed_mbps": 0.48,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "192.236.247.103:10808",
+      "ok": true,
+      "latency_ms": 2696.3,
+      "speed_mbps": 0.47,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "62.162.71.220:1080",
+      "ok": true,
+      "latency_ms": 1794.7,
+      "speed_mbps": 0.45,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "110.39.13.162:1080",
+      "ok": true,
+      "latency_ms": 1006.6,
+      "speed_mbps": 0.31,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "62.162.237.162:1080",
+      "ok": true,
+      "latency_ms": 1885.3,
+      "speed_mbps": 0.28,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.17.215.9:20021",
+      "ok": true,
+      "latency_ms": 2033.7,
+      "speed_mbps": 0.28,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "111.119.162.248:10974",
+      "ok": true,
+      "latency_ms": 2321.3,
+      "speed_mbps": 0.26,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "91.107.179.68:10809",
+      "ok": true,
+      "latency_ms": 1894.7,
+      "speed_mbps": 0.25,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxmint-api",
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.159.79.82:1080",
+      "ok": true,
+      "latency_ms": 1967.6,
+      "speed_mbps": 0.25,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "83.237.210.138:10808",
+      "ok": true,
+      "latency_ms": 1594.1,
+      "speed_mbps": 0.22,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
+        "proxyscrape-api",
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "103.180.123.201:1080",
+      "ok": true,
+      "latency_ms": 4169.3,
+      "speed_mbps": 0.2,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "102.38.144.216:1080",
+      "ok": true,
+      "latency_ms": 1433.3,
+      "speed_mbps": 0.18,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "proxyspace-list"
+      ]
+    },
+    {
+      "proxy": "111.119.162.248:10949",
+      "ok": true,
+      "latency_ms": 966.5,
+      "speed_mbps": 0.17,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1947,26 +2054,57 @@
       ]
     },
     {
-      "proxy": "102.38.130.154:1080",
+      "proxy": "111.119.162.248:10947",
       "ok": true,
-      "latency_ms": 1599.0,
-      "speed_mbps": 0.03,
-      "bytes": 4722,
+      "latency_ms": 1648.4,
+      "speed_mbps": 0.17,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
       "tests": 1,
       "telegram_reachable": false,
       "sources": [
+        "proxyscrape-api"
+      ]
+    },
+    {
+      "proxy": "47.247.130.246:1080",
+      "ok": true,
+      "latency_ms": 6946.2,
+      "speed_mbps": 0.16,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api",
         "proxyspace-list"
       ]
     },
     {
-      "proxy": "111.119.162.248:10920",
+      "proxy": "111.119.162.248:10918",
       "ok": true,
-      "latency_ms": 2469.3,
-      "speed_mbps": 0.03,
-      "bytes": 4720,
+      "latency_ms": 4831.6,
+      "speed_mbps": 0.1,
+      "bytes": 524288,
+      "probes": [
+        "github-runner"
+      ],
+      "tests": 1,
+      "telegram_reachable": false,
+      "sources": [
+        "hproxy-api"
+      ]
+    },
+    {
+      "proxy": "111.119.162.248:10912",
+      "ok": true,
+      "latency_ms": 5085.7,
+      "speed_mbps": 0.1,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -1979,43 +2117,11 @@
       ]
     },
     {
-      "proxy": "154.68.1.3:1080",
+      "proxy": "111.119.162.248:10900",
       "ok": true,
-      "latency_ms": 2797.7,
-      "speed_mbps": 0.03,
-      "bytes": 4712,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "111.119.162.248:10910",
-      "ok": true,
-      "latency_ms": 3928.9,
-      "speed_mbps": 0.03,
-      "bytes": 4723,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "83.237.210.138:10808",
-      "ok": true,
-      "latency_ms": 1260.7,
-      "speed_mbps": 0.02,
-      "bytes": 4719,
+      "latency_ms": 4436.8,
+      "speed_mbps": 0.09,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -2028,11 +2134,11 @@
       ]
     },
     {
-      "proxy": "111.119.162.248:10906",
+      "proxy": "111.119.162.248:10914",
       "ok": true,
-      "latency_ms": 3186.0,
-      "speed_mbps": 0.02,
-      "bytes": 4720,
+      "latency_ms": 4667.8,
+      "speed_mbps": 0.06,
+      "bytes": 524288,
       "probes": [
         "github-runner"
       ],
@@ -2040,71 +2146,7 @@
       "telegram_reachable": false,
       "sources": [
         "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "182.78.248.250:1080",
-      "ok": true,
-      "latency_ms": 4379.5,
-      "speed_mbps": 0.02,
-      "bytes": 4719,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "proxyscrape-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "111.119.162.248:10953",
-      "ok": true,
-      "latency_ms": 5231.7,
-      "speed_mbps": 0.02,
-      "bytes": 4720,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "92.205.186.129:1080",
-      "ok": true,
-      "latency_ms": 5275.1,
-      "speed_mbps": 0.02,
-      "bytes": 4797,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
-      ]
-    },
-    {
-      "proxy": "217.171.94.166:1081",
-      "ok": true,
-      "latency_ms": 5877.6,
-      "speed_mbps": 0.02,
-      "bytes": 4722,
-      "probes": [
-        "github-runner"
-      ],
-      "tests": 1,
-      "telegram_reachable": false,
-      "sources": [
-        "hproxy-api",
-        "proxyspace-list"
+        "proxyscrape-api"
       ]
     }
   ]
